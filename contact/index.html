@@ -952,7 +952,7 @@ button.apply-link{border:0;background:none;padding:0;font:inherit;cursor:pointer
 .prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:900px){.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.prod-grid{grid-template-columns:1fr}}
-.prod-item{position:relative;aspect-ratio:1/1;border-radius:26px;transition:transform .15s}
+.prod-item{position:relative;min-height:clamp(320px,30vw,380px);border-radius:26px;transition:transform .15s}   /* grows with its text instead of a fixed square, so nothing gets squeezed */
 .prod-item:hover{transform:translateY(-3px)}
 .prod-item.c0{background:var(--sage-soft)}
 .prod-item.c1{background:#F4E7D7}
@@ -967,14 +967,14 @@ button.apply-link{border:0;background:none;padding:0;font:inherit;cursor:pointer
 .prod-go svg{width:18px;height:18px;transition:transform .15s}
 .prod:hover .prod-go svg{transform:translateX(3px)}
 .prod-item .res-share{top:18px;right:18px;background:rgba(255,255,255,.75);box-shadow:none}
-@media (max-width:560px){.prod-item{aspect-ratio:auto;min-height:300px}}
+@media (max-width:560px){.prod-item{min-height:0}}
 
 /* Products: categories, labels, sample products */
 #resProducts .gchips{margin-top:0}
 #resProducts .rtab-intro{margin-top:clamp(30px,4vw,44px)}
 #resProducts .g-group:first-of-type{margin-top:clamp(28px,4vw,40px)}
 .gchip-n{display:inline-block;margin-left:4px;opacity:.6;font-size:.9em}
-.prod-top{display:flex;justify-content:space-between;align-items:flex-start}
+.prod-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
 .prod-sample{background:rgba(255,255,255,.8);color:var(--ink-2);border:1px dashed rgba(30,66,24,.35);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .prod-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .ptag{background:rgba(255,255,255,.75);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;line-height:1.3}
@@ -8228,11 +8228,12 @@ document.addEventListener('click', e => {
 }, true);
 /* Products tab: sample products by category (replace them in PRODUCTS below) + shopping guides (the product-related links) */
 const PCATS = [
-  { id: 'food', icon: 'i-bowl', t: ['Food & treats', '사료·간식'] },
+  { id: 'food', icon: 'i-bowl', t: ['Food & feeding', '간식·급식'] },
   { id: 'toys', icon: 'i-ball', t: ['Toys & play', '장난감·놀이'] },
   { id: 'comfort', icon: 'i-bed', t: ['Beds & comfort', '침구·휴식'] },
   { id: 'walk', icon: 'i-paw', t: ['Walk & travel', '산책·이동'] },
   { id: 'groom', icon: 'i-brush', t: ['Grooming & hygiene', '미용·위생'] },
+  { id: 'home', icon: 'i-homeheart', t: ['Home & safety', '집·안전'] },
   { id: 'guides', icon: 'i-book', t: ['Shopping guides', '쇼핑 가이드'] }
 ];
 const PTAGS = { essential: ['Essential', '필수'], dog: ['Dogs', '강아지'], cat: ['Cats', '고양이'], puppy: ['Puppies', '퍼피'] };
@@ -8240,7 +8241,14 @@ const PTAGS = { essential: ['Essential', '필수'], dog: ['Dogs', '강아지'], 
 const PRODUCTS = [
   { cat: 'walk', name: ['Greenship flushable dog poop bags', '그린쉽 변기 쏙 물에녹는 배변봉투'], desc: ['Poop bags that dissolve in water, so you can flush the waste and the bag straight down the toilet after a walk.', '물에 녹는 배변봉투라 산책 후 배변을 봉투째 변기에 바로 버릴 수 있어요.'], tags: ['dog'], price: '', url: 'https://www.coupang.com/vp/products/6921606306?vendorItemId=86637928781&itemId=19529451269&landingType=SDP' },
   { cat: 'groom', name: ['Magnetic pee pad holder', '강아지 마킹방지 배변패드 고정 자석 홀더'], desc: ['Holds pee pads flat with magnets, so they don’t slide or bunch up and your dog doesn’t miss the pad.', '자석으로 배변패드를 고정해 패드가 밀리거나 구겨지지 않아, 강아지가 패드 밖에 실수하는 것을 줄여 줘요.'], tags: ['dog'], price: '', url: 'https://www.coupang.com/vp/products/9500512173?vendorItemId=95255863532&itemId=28303121437&landingType=SDP' },
-  { cat: 'groom', name: ['Pethroom Zero Odor Spray', '페스룸 제로 오도어 스프레이'], desc: ['An unscented deodorizing spray (300ml) for pet smells around litter boxes, pee pads and toys. Don’t spray it directly on your pet.', '배변 공간, 배변패드, 장난감 주변의 반려동물 냄새를 없애 주는 무향 탈취 스프레이(300ml)예요. 반려동물에게 직접 뿌리지 마세요.'], tags: ['dog', 'cat'], price: '', url: 'https://pethroom.com/product/detail.html?product_no=25&cate_no=109&display_group=1' }
+  { cat: 'groom', name: ['Pethroom Zero Odor Spray', '페스룸 제로 오도어 스프레이'], desc: ['An unscented deodorizing spray (300ml) for pet smells around litter boxes, pee pads and toys. Don’t spray it directly on your pet.', '배변 공간, 배변패드, 장난감 주변의 반려동물 냄새를 없애 주는 무향 탈취 스프레이(300ml)예요. 반려동물에게 직접 뿌리지 마세요.'], tags: ['dog', 'cat'], price: '', url: 'https://pethroom.com/product/detail.html?product_no=25&cate_no=109&display_group=1' },
+  { cat: 'comfort', name: ["Dog cushion bed", "강아지 방석 쿠션"], desc: ["A soft, cushioned bed that gives your dog a cosy spot of their own to rest and sleep.", "강아지가 편하게 쉬고 잠들 수 있는 푹신한 전용 방석이에요."], tags: ["dog"], price: '', url: 'https://www.coupang.com/vp/products/9165930971?vendorItemId=93990221312&itemId=27005926373&landingType=SDP' },
+  { cat: 'groom', name: ["Lispet pet nail clippers", "리스펫 반려동물 발톱깎이"], desc: ["Nail clippers made for pets, for trimming your dog’s or cat’s nails at home.", "집에서 강아지·고양이 발톱을 손질할 수 있는 반려동물 전용 발톱깎이예요."], tags: ["dog", "cat"], price: '', url: 'https://www.coupang.com/vp/products/8425193796?vendorItemId=70444061653&itemId=24374243503&landingType=SDP' },
+  { cat: 'comfort', name: ["Cable-knit pet blanket", "반려동물 펫 꽈배기 담요"], desc: ["A soft cable-knit blanket to keep your pet warm and comfy, on its bed or on the sofa.", "방석이나 소파 위에서 반려동물을 따뜻하고 포근하게 감싸 주는 꽈배기 담요예요."], tags: ["dog", "cat"], price: '', url: 'https://www.coupang.com/vp/products/9207143331?vendorItemId=94159914763&itemId=27192424212&landingType=SDP' },
+  { cat: 'food', name: ["Greenies dog dental chews", "그리니즈 강아지 덴탈껌"], desc: ["Dental chews that help keep your dog’s teeth clean — choose the size that matches your dog’s weight.", "강아지 치아 관리에 도움을 주는 덴탈껌이에요. 강아지 몸무게에 맞는 사이즈를 골라 주세요."], tags: ["dog"], price: '', url: 'https://www.coupang.com/vp/products/1866947?vendorItemId=86161214077&itemId=19037337260&landingType=SDP' },
+  { cat: 'food', name: ["Height-adjustable bowl for large dogs", "높이조절 대형견 밥그릇"], desc: ["A raised food bowl you can adjust to your dog’s height, so big dogs can eat without bending down too far.", "대형견이 너무 숙이지 않고 먹을 수 있도록 높이를 조절할 수 있는 밥그릇이에요."], tags: ["dog"], price: '', url: 'https://www.coupang.com/vp/products/9560882548?vendorItemId=95468339865&itemId=28531333645&landingType=SDP' },
+  { cat: 'home', name: ["Pet safety gate", "안전문"], desc: ["A gate for doorways or stairs that keeps your pet out of rooms and areas that aren’t safe for them.", "문이나 계단에 설치해 반려동물이 위험한 공간에 들어가지 않도록 막아 주는 안전문이에요."], tags: ["dog"], price: '', url: 'https://www.coupang.com/vp/products/1929985795?vendorItemId=71263454089&itemId=26078444781&landingType=SDP' },
+  { cat: 'walk', name: ["Petrium retractable leash", "펫트리움 자동 리드줄"], desc: ["A retractable leash that lets your dog explore a little further on walks while you stay in control.", "산책할 때 길이를 자유롭게 조절할 수 있는 자동 리드줄이에요."], tags: ["dog"], price: '', url: 'https://www.coupang.com/vp/products/6261996731?vendorItemId=80022051645&itemId=12755787187&landingType=SDP' }
 ];
 let prodCat = '';
 const host = u => { try { return new URL(u).hostname.replace(/^www\.|^m\./, ''); } catch (e) { return ''; } };
