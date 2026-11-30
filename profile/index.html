@@ -8945,14 +8945,12 @@ document.addEventListener('click', e => {
   g.querySelectorAll('.gal-thumbs button').forEach(b => b.classList.toggle('on', b === t));
 });
 
-// This week's companions: 3 available pets with the longest stories — the top dog, the top cat,
-// then the next longest of either. Fixed (no shuffling); it only changes if a pet is adopted or a longer story is added.
-const storyLen = p => Math.max((p.story || '').length, (p.story_ko || '').length);
-const longest = type => PETS.filter(p => p.status === 'Available' && p.type === type).sort((a, b) => storyLen(b) - storyLen(a))[0];
+// This week's companions: 3 random available pets, picked again on every page load (from 3 different shelters when possible)
 const SPOTLIGHT = (() => {
-  const picks = [longest('Dog'), longest('Cat')].filter(Boolean);
-  const next = PETS.filter(p => p.status === 'Available' && !picks.includes(p)).sort((a, b) => storyLen(b) - storyLen(a))[0];
-  return next ? picks.concat(next) : picks;
+  const pool = PETS.filter(p => p.status === 'Available').sort(() => Math.random() - 0.5), picks = [];
+  for (const p of pool) if (picks.length < 3 && !picks.some(q => q.shelter === p.shelter)) picks.push(p);
+  for (const p of pool) if (picks.length < 3 && !picks.includes(p)) picks.push(p);
+  return picks;
 })();
 function spotCard(p) {
   const where = [petShelterName(p.shelter), L(p, 'region')].filter(Boolean).join(' · ');
