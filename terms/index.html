@@ -1769,7 +1769,7 @@ div.prod{cursor:default}
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
-<script src="data/listings.js?v=89c1dcf899"></script>
+<script src="data/listings.js?v=60497d3160"></script>
 <script>
 /* =====================================================================
    DATA — replace the [placeholders] below with your real content.
@@ -2780,11 +2780,13 @@ function buildFilters() {
 }));
 $('#f-reset').addEventListener('click', () => { Object.assign(F, F_DEFAULT); petShown = PAGE; renderPets(); });
 $('#f-saved').addEventListener('click', () => { F.saved = F.saved ? '' : '1'; if (F.saved) F.status = ''; petShown = PAGE; renderPets(); });  // show every saved pet, whatever its status
+// Random order, shuffled once per page load (so filters and "Show more" keep the same order while browsing)
+const PET_ORDER = new Map(PETS.map(p => [p.id, Math.random()]));
 function renderPets() {
   buildFilters();
-  // Pets that can still be adopted come first, then everything else
+  // Pets that can still be adopted come first (in random order), then everything else
   const RANK = { 'Available': 0, 'Unsure': 1, 'Adopted': 2, 'Returned home': 3, 'Not available': 4 };
-  const list = PETS.filter(p => petMatches(p)).sort((a, b) => (RANK[a.status] ?? 5) - (RANK[b.status] ?? 5));
+  const list = PETS.filter(p => petMatches(p)).sort((a, b) => ((RANK[a.status] ?? 5) - (RANK[b.status] ?? 5)) || (PET_ORDER.get(a.id) - PET_ORDER.get(b.id)));
   $('#f-count').textContent = LANG === 'ko' ? `${list.length}마리` : `${list.length} ${list.length === 1 ? 'pet' : 'pets'}`;
   $('#petGrid').innerHTML = list.length ? list.slice(0, petShown).map(petCard).join("") : `<p class="empty">${LANG === 'ko' ? '조건에 맞는 반려동물이 없어요. 필터를 바꿔 보세요.' : 'No pets match these filters. Try changing or clearing them.'}</p>`;
   const more = $('#petMore');
