@@ -63,7 +63,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .top .wrap{display:flex;align-items:center;gap:28px;height:84px}
 .logo{display:flex;align-items:center;font-family:var(--logo);font-size:34px;letter-spacing:.5px;color:#cfe0c8;-webkit-text-stroke:1.6px var(--ink);line-height:1}
 .logo svg{width:30px;height:30px;margin:0 -4px;position:relative;top:2px}
-.nav{display:flex;gap:36px;font-size:17px;margin-left:clamp(12px,1.5vw,24px)}
+.nav{display:flex;gap:clamp(18px,1.9vw,28px);font-size:17px;margin-left:clamp(12px,1.5vw,24px)}
 .nav a{color:var(--ink);padding:6px 0;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:7px;transition:text-decoration-color .15s,opacity .15s}
 .nav a.on{text-decoration-color:var(--ink)}
 .nav a:hover{opacity:.75}
@@ -799,6 +799,31 @@ body{transition:opacity .15s}
 .sh-cta h2{font-family:var(--body);font-size:clamp(22px,2.6vw,28px);font-weight:700;color:var(--ink)}
 .sh-cta p{margin:6px 0 0;color:var(--ink);font-size:16.5px}
 
+/* ---- Volunteer ---- */
+.vol-how .card{display:flex;flex-direction:column;align-items:flex-start}
+.vol-how h3{font-family:var(--body);font-weight:700;font-size:18px;margin:14px 0 0}
+.vol-how p{margin-top:8px}
+.vol-how a{text-decoration:underline;text-underline-offset:3px}
+.vol-step{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--ink);font-weight:700;font-size:16px}
+.vol .sh-tags{flex-wrap:wrap}
+.vol-due{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;background:#FBE5D3;color:#8F3C0A}
+.vol-due.soon{background:#FBE3E3;color:#A3141B}
+.vol-teen{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;background:#E4ECF7;color:#244A7A}
+.vol h3{font-size:18.5px;line-height:1.35}
+.vol .sh-addr{color:var(--ink-2);font-weight:500}
+.vol .sh-acts .pill-btn.solid{flex:1 1 auto;justify-content:center}
+.vol .muted{color:var(--muted);font-size:14.5px}
+.vol-src{margin:clamp(22px,3vw,32px) 0 0;font-size:14.5px;color:var(--muted);text-align:center}
+.vol-src a{text-decoration:underline;text-underline-offset:3px}
+html[lang=ko] .vol .sh-info div{grid-template-columns:64px minmax(0,1fr)}
+@media (max-width:1100px){
+  .vol-how{gap:12px}
+  .vol-how .card{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;padding:18px 20px}
+  .vol-how .vol-step{grid-row:1/span 2}
+  .vol-how h3{margin:5px 0 0}
+  .vol-how p{grid-column:2}
+}
+
 /* Resources: share button on each card */
 .res-item{position:relative;display:flex;flex-direction:column}
 .res-item[hidden]{display:none}
@@ -1037,7 +1062,7 @@ div.prod{cursor:default}
   <div class="wrap">
     <a class="logo" href="./"><img src="images/logo.webp" alt="Pawgive" style="height:34px;width:auto;display:block"></a>
     <nav class="nav" id="nav">
-      <a href="about">About</a><a href="pets">Pets</a><a href="foster">Foster</a><a href="shelters">Shelters</a><a href="resources">Resources</a><a href="quiz">Quiz</a><a href="contact">Contact</a>
+      <a href="about">About</a><a href="pets">Pets</a><a href="foster">Foster</a><a href="shelters">Shelters</a><a href="volunteer">Volunteer</a><a href="resources">Resources</a><a href="quiz">Quiz</a><a href="contact">Contact</a>
     </nav>
     <div class="right">
       <button class="pill-btn lang" id="lang" type="button"><svg><use href="#i-globe"/></svg><span>EN</span></button>
@@ -1055,7 +1080,7 @@ div.prod{cursor:default}
     <button class="mm-close" id="menuClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <div class="mm-lang" role="group" aria-label="Language"><button type="button" data-setlang="en">English</button><button type="button" data-setlang="ko">한국어</button></div>
-  <nav class="mm-links" aria-label="Main"><a href="about"><span>About</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="pets"><span>Pets</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="foster"><span>Foster</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="shelters"><span>Shelters</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="resources"><span>Resources</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="quiz"><span>Quiz</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="contact"><span>Contact</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
+  <nav class="mm-links" aria-label="Main"><a href="about"><span>About</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="pets"><span>Pets</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="foster"><span>Foster</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="shelters"><span>Shelters</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="volunteer"><span>Volunteer</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="resources"><span>Resources</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="quiz"><span>Quiz</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="contact"><span>Contact</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
   <div class="mm-account">
     <a class="pill-btn guest" href="signup">Sign Up</a><a class="pill-btn solid guest" href="login">Login</a>
     <a class="pill-btn solid hello member" href="profile" hidden></a>
@@ -1305,6 +1330,23 @@ div.prod{cursor:default}
   <div class="grid g3" id="shelterGrid" style="margin-top:clamp(20px,2.5vw,28px)"></div>
   <div class="center"><button class="pill-btn" id="shelterMore" type="button" hidden>Show more</button></div>
   <div class="sh-cta"><div><h2>Run a shelter?</h2><p>Get your shelter and its animals featured on Pawgive.</p></div><a class="pill-btn solid" href="contact" data-apply>Apply to be featured <svg width="18" height="18"><use href="#i-arrow"/></svg></a></div>
+</div></section>
+
+<!-- VOLUNTEER -->
+<section class="page" id="p-volunteer"><div class="wrap">
+  <span class="eyebrow">Volunteer</span>
+  <h1 class="h-xl" style="margin-top:22px">Volunteer at a shelter</h1>
+  <p class="lead">Walk dogs, care for cats and keep shelters clean. Every activity here is listed on Korea’s 1365 Volunteer Portal, so your hours are officially recorded.</p>
+  <div class="fo-how vol-how">
+    <div class="card"><span class="vol-step">1</span><h3>Join 1365</h3><p class="lang-en">Sign up for free at the <a href="https://www.1365.go.kr" target="_blank" rel="noopener">1365 Volunteer Portal</a>, Korea’s official volunteer site.</p><p class="lang-ko"><a href="https://www.1365.go.kr" target="_blank" rel="noopener">1365 자원봉사포털</a>에 무료로 가입하세요. 우리나라 공식 자원봉사 사이트예요.</p></div>
+    <div class="card"><span class="vol-step">2</span><h3>Apply for an activity</h3><p>Pick an activity below and apply on its 1365 page before you go. Hours aren’t recognised without applying.</p></div>
+    <div class="card"><span class="vol-step">3</span><h3>Show up and help</h3><p>Arrive a little early and follow the shelter’s guidance. Your hours are added to your 1365 record afterwards.</p></div>
+  </div>
+  <div class="filters" role="group" aria-label="Filter volunteer activities"><select id="v-region" aria-label="Region"></select><select id="v-who" aria-label="Who can join"></select><select id="v-when" aria-label="Days"></select><button class="f-reset" id="v-reset" type="button" hidden>Clear filters</button><span class="f-count" id="v-count"></span></div>
+  <div class="grid g3" id="volGrid" style="margin-top:clamp(20px,2.5vw,28px)"></div>
+  <div class="center"><button class="pill-btn" id="volMore" type="button" hidden>Show more</button></div>
+  <p class="vol-src" id="volSrc"></p>
+  <div class="sh-cta"><div><h2>Need volunteers?</h2><p>Tell us about your shelter’s volunteer program and we’ll help spread the word.</p></div><a class="pill-btn solid" href="contact" data-apply>Get in touch <svg width="18" height="18"><use href="#i-arrow"/></svg></a></div>
 </div></section>
 
 <!-- RESOURCES -->
@@ -1701,7 +1743,7 @@ div.prod{cursor:default}
         <p>Connecting loving families with pets in need of a forever home.</p>
       </div>
       <nav class="foot-cols" aria-label="Footer">
-        <div><h4>Find a pet</h4><a href="pets">Pets</a><a href="foster">Foster</a><a href="shelters">Shelters</a><a href="quiz">Quiz</a></div>
+        <div><h4>Find a pet</h4><a href="pets">Pets</a><a href="foster">Foster</a><a href="shelters">Shelters</a><a href="volunteer">Volunteer</a><a href="quiz">Quiz</a></div>
         <div><h4>Learn</h4><a href="resources">Resources</a><a href="about">About us</a><a href="contact">Contact</a></div>
         <div><h4>Account</h4><a href="signup">Sign up</a><a href="login">Login</a></div>
         <div class="foot-contact"><h4>Get in touch</h4>
@@ -1727,7 +1769,7 @@ div.prod{cursor:default}
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
-<script src="data/listings.js?v=0a5aa315d3"></script>
+<script src="data/listings.js?v=89c1dcf899"></script>
 <script>
 /* =====================================================================
    DATA — replace the [placeholders] below with your real content.
@@ -2341,6 +2383,18 @@ const QUIZZES = {
    Page text is translated from the KO list below. Data (resources, quizzes,
    team) uses its own *_ko fields. Add a line here when you add new page text. */
 const KO = {
+  "Volunteer": "봉사활동",
+  "Volunteer at a shelter": "보호소 봉사활동",
+  "Walk dogs, care for cats and keep shelters clean. Every activity here is listed on Korea’s 1365 Volunteer Portal, so your hours are officially recorded.": "강아지 산책, 고양이 돌봄, 보호소 청소까지. 여기 있는 봉사활동은 모두 1365 자원봉사포털에 등록되어 있어 봉사시간이 공식적으로 인정돼요.",
+  "Join 1365": "1365 가입하기",
+  "Apply for an activity": "봉사활동 신청하기",
+  "Show up and help": "봉사 참여하기",
+  "Pick an activity below and apply on its 1365 page before you go. Hours aren’t recognised without applying.": "아래에서 봉사활동을 골라 1365 페이지에서 미리 신청하세요. 신청하지 않으면 봉사시간이 인정되지 않아요.",
+  "Arrive a little early and follow the shelter’s guidance. Your hours are added to your 1365 record afterwards.": "조금 일찍 도착해서 보호소 안내에 따라 주세요. 봉사가 끝나면 1365 기록에 시간이 등록돼요.",
+  "Clear filters": "필터 초기화",
+  "Need volunteers?": "봉사자가 필요하신가요?",
+  "Tell us about your shelter’s volunteer program and we’ll help spread the word.": "보호소 봉사 프로그램을 알려 주시면 널리 알릴 수 있도록 도와드릴게요.",
+  "Get in touch": "문의하기",
   "About": "소개",
   "Pets": "반려동물",
   "Shelters": "보호소",
@@ -2856,6 +2910,88 @@ $('#shelterMore').addEventListener('click', () => { shelterShown += 12; renderSh
 const HOME_SHELTERS = SHELTERS.filter(sh => sh.website && sh.address && sh.hours).slice(0, 3);
 function renderHomeShelters() { $('#homeShelters').innerHTML = HOME_SHELTERS.map(shelterCard).join(""); }
 renderShelters(); renderHomeShelters();
+
+// Volunteer activities: animal-related listings from the 1365 Volunteer Portal. People apply on 1365 so their hours are recorded.
+const VOLUNTEER = window.PG_VOLUNTEER || [];
+const VOL_UPDATED = window.PG_VOLUNTEER_UPDATED || '';
+const DAY_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
+const volToday = () => { const d = new Date(Date.now() + 9 * 3600e3); return d.toISOString().slice(0, 10); };   // Korea date
+const volDaysUntil = ymd => Math.round((Date.parse(ymd) - Date.parse(volToday())) / 864e5);
+const volDate = (ymd, withYear) => {
+  const [y, m, d] = ymd.split('-').map(Number);
+  if (LANG === 'ko') return `${withYear ? y + '년 ' : ''}${m}월 ${d}일`;
+  return `${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]}${withYear ? ' ' + y : ''}`;
+};
+const volRange = (a, b) => {
+  if (!a) return '';
+  const yr = a.slice(0, 4) !== b.slice(0, 4);
+  return a === b ? volDate(a, yr) : `${volDate(a, yr)} – ${volDate(b, yr)}`;
+};
+const volDays = ds => {
+  const s = [...ds].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));       // Monday first
+  const key = s.join();
+  if (key === '1,2,3,4,5,6,0') return tx('Every day', '매일');
+  if (key === '1,2,3,4,5') return tx('Weekdays', '평일');
+  if (key === '6,0') return tx('Weekends', '주말');
+  const names = LANG === 'ko' ? DAY_KO : DAY_EN;
+  return s.map(d => names[d]).join(LANG === 'ko' ? '·' : ', ');
+};
+const volWho = v => v.adult && v.teen ? tx('Adults & teens', '성인·청소년') : v.teen ? tx('Teens', '청소년') : tx('Adults', '성인');
+const volOpen = v => !v.apply_to || v.apply_to >= volToday();
+const volCard = v => {
+  const left = volDaysUntil(v.apply_to);
+  const due = left <= 0 ? tx('Closes today', '오늘 마감') : left <= 7 ? tx(`Closes in ${left} day${left > 1 ? 's' : ''}`, `마감 D-${left}`) : '';
+  const region = LANG === 'ko' ? v.region_ko : v.region;
+  const where = LANG === 'ko' ? (v.place || v.city_ko) : [v.city, v.region].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+  const rows = [
+    [tx('Dates', '봉사 기간'), esc(volRange(v.start, v.end))],
+    [tx('Time', '시간'), `${esc(v.from)}–${esc(v.to)}${v.hours ? ` <span class="muted">· ${tx(`up to ${v.hours} h recorded`, `최대 ${v.hours}시간 인정`)}</span>` : ''}`],
+    v.days.length ? [tx('Days', '요일'), esc(volDays(v.days))] : null,
+    [tx('Who', '대상'), esc(volWho(v))],
+    [tx('Apply by', '모집 마감'), esc(volDate(v.apply_to, v.apply_to.slice(0, 4) !== volToday().slice(0, 4)))],
+    where ? [tx('Where', '장소'), esc(v.online ? tx('Online or ', '온라인 또는 ') + where : where)] : null
+  ].filter(Boolean);
+  return `<article class="card shelter vol">
+    <div class="sh-top"><span class="sh-tags">${region ? `<span class="sh-region">${ico('i-pin')}${esc(region)}</span>` : ''}${v.teen ? `<span class="vol-teen">${tx('Teens welcome', '청소년 가능')}</span>` : ''}${due ? `<span class="vol-due${left <= 2 ? ' soon' : ''}">${esc(due)}</span>` : ''}</span></div>
+    <h3>${esc(LANG === 'ko' ? v.title : v.title_en)}</h3>
+    <p class="sh-addr">${esc(LANG === 'ko' ? v.org : v.org_en)}</p>
+    <dl class="sh-info">${rows.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>
+    <div class="sh-acts">
+      ${extLink(v.url, `${tx('Apply on 1365', '1365에서 신청')} <svg width="18" height="18"><use href="#i-arrow"/></svg>`, 'pill-btn solid')}
+      ${v.map && !v.online ? `<a class="pill-btn" href="${esc('https://map.naver.com/p/search/' + encodeURIComponent(v.map))}" target="_blank" rel="noopener">${tx('Map', '지도')}</a>` : ''}
+    </div>
+  </article>`;
+};
+let volRegion = '', volWhoF = '', volWhen = '', volShown = 12;
+function renderVolunteer() {
+  const open = VOLUNTEER.filter(volOpen);
+  const opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
+  const regions = {};
+  open.forEach(v => { if (v.region) (regions[v.region] = regions[v.region] || { ko: v.region_ko, n: 0 }).n++; });
+  const rs = $('#v-region');
+  rs.innerHTML = opt('', tx('All regions', '모든 지역'), volRegion) + Object.keys(regions).sort().map(r => opt(r, `${LANG === 'ko' ? regions[r].ko : r} (${regions[r].n})`, volRegion)).join('');
+  $('#v-who').innerHTML = opt('', tx('Anyone', '누구나'), volWhoF) + opt('teen', tx('Teens welcome', '청소년 가능'), volWhoF) + opt('adult', tx('Adults', '성인'), volWhoF);
+  $('#v-when').innerHTML = opt('', tx('Any day', '모든 요일'), volWhen) + opt('wkday', tx('Weekdays', '평일'), volWhen) + opt('wkend', tx('Weekends', '주말'), volWhen);
+  [['#v-region', volRegion], ['#v-who', volWhoF], ['#v-when', volWhen]].forEach(([s, val]) => $(s).classList.toggle('set', !!val));
+  $('#v-reset').hidden = !(volRegion || volWhoF || volWhen);
+  const list = open.filter(v => (!volRegion || v.region === volRegion)
+    && (!volWhoF || (volWhoF === 'teen' ? v.teen : v.adult))
+    && (!volWhen || v.days.some(d => volWhen === 'wkend' ? (d === 0 || d === 6) : (d >= 1 && d <= 5))));
+  $('#v-count').textContent = LANG === 'ko' ? `봉사활동 ${list.length}개` : `${list.length} ${list.length === 1 ? 'activity' : 'activities'}`;
+  $('#volGrid').innerHTML = list.length ? list.slice(0, volShown).map(volCard).join('')
+    : `<p class="empty">${tx('No activities match these filters right now.', '조건에 맞는 봉사활동이 지금은 없어요.')}</p>`;
+  const more = $('#volMore');
+  more.hidden = list.length <= volShown;
+  more.textContent = LANG === 'ko' ? `더 보기 (${list.length - volShown}개 더)` : `Show more (${list.length - volShown} more)`;
+  $('#volSrc').innerHTML = tx(`Listings from the <a href="https://www.1365.go.kr" target="_blank" rel="noopener">1365 Volunteer Portal</a>${VOL_UPDATED ? `, updated ${esc(volDate(VOL_UPDATED, true))}` : ''}. Check the activity page on 1365 for full details before you go.`,
+    `<a href="https://www.1365.go.kr" target="_blank" rel="noopener">1365 자원봉사포털</a>의 봉사활동이에요${VOL_UPDATED ? ` (${esc(volDate(VOL_UPDATED, true))} 기준)` : ''}. 참여 전에 1365 페이지에서 자세한 내용을 꼭 확인해 주세요.`);
+}
+$('#v-region').addEventListener('change', e => { volRegion = e.target.value; volShown = 12; renderVolunteer(); });
+$('#v-who').addEventListener('change', e => { volWhoF = e.target.value; volShown = 12; renderVolunteer(); });
+$('#v-when').addEventListener('change', e => { volWhen = e.target.value; volShown = 12; renderVolunteer(); });
+$('#v-reset').addEventListener('click', () => { volRegion = volWhoF = volWhen = ''; volShown = 12; renderVolunteer(); });
+$('#volMore').addEventListener('click', () => { volShown += 12; renderVolunteer(); });
+renderVolunteer();
 
 const resImg = r => r.image
   ? `<div class="res-img"><img src="${esc(r.image)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('ph');this.remove()"></div>`
@@ -4213,7 +4349,7 @@ function setLang(lang) {
   $('#lang').setAttribute('aria-label', lang === 'ko' ? 'Switch to English' : '한국어로 보기');
   if (typeof auth !== 'undefined' && auth) { auth.languageCode = lang; updateAccountUI(auth.currentUser); }
   renderTeam(); renderResources(); quizRelabel.forEach(f => f());
-  renderPets(); renderHomePets(); renderShelters(); renderHomeShelters(); if (auth && auth.currentUser) renderProfile(); if (currentPet && $('#p-pet').classList.contains('active')) renderDetail(currentPet);
+  renderPets(); renderHomePets(); renderShelters(); renderHomeShelters(); renderVolunteer(); if (auth && auth.currentUser) renderProfile(); if (currentPet && $('#p-pet').classList.contains('active')) renderDetail(currentPet);
   fosterRelang(); relabelApply();
   if (gView && currentRoute && currentRoute.startsWith('guide-')) renderGuide(gView.slug);
   trTree(document.body);
@@ -4239,10 +4375,10 @@ function setHdr(){ document.documentElement.style.setProperty('--hdr', document.
 setHdr(); addEventListener('resize', setHdr);
 
 /* Router — clean URLs on the live site (e.g. /pawgive/about); in previews pages switch in place */
-const PAGES = ['home','about','pets','foster','shelters','resources','quiz','contact','login','signup','profile','privacy','terms','admin','404'];
+const PAGES = ['home','about','pets','foster','shelters','volunteer','resources','quiz','contact','login','signup','profile','privacy','terms','admin','404'];
 const IS_PREVIEW = location.protocol === 'file:' || /claude|anthropic/i.test(location.hostname) || !window.PG_BASE;
 const BASE = window.PG_BASE || '/';
-const TITLES = { about: ['About', '소개'], pets: ['Pets', '반려동물'], foster: ['Foster', '임시보호'], fpost: ['Post a pet', '반려동물 등록'], shelters: ['Shelters', '보호소'], resources: ['Resources', '자료실'], quiz: ['Quiz', '퀴즈'], contact: ['Contact', '문의'], login: ['Login', '로그인'], signup: ['Sign Up', '회원가입'], profile: ['My profile', '내 프로필'], privacy: ['Privacy Policy', '개인정보처리방침'], terms: ['Terms of Service', '이용약관'], admin: ['Admin', '관리자'], '404': ['Page not found', '페이지를 찾을 수 없어요'] };
+const TITLES = { about: ['About', '소개'], pets: ['Pets', '반려동물'], foster: ['Foster', '임시보호'], fpost: ['Post a pet', '반려동물 등록'], shelters: ['Shelters', '보호소'], volunteer: ['Volunteer', '봉사활동'], resources: ['Resources', '자료실'], quiz: ['Quiz', '퀴즈'], contact: ['Contact', '문의'], login: ['Login', '로그인'], signup: ['Sign Up', '회원가입'], profile: ['My profile', '내 프로필'], privacy: ['Privacy Policy', '개인정보처리방침'], terms: ['Terms of Service', '이용약관'], admin: ['Admin', '관리자'], '404': ['Page not found', '페이지를 찾을 수 없어요'] };
 // Route names → paths:  pet-p5 → pets/p5 · foster-new → foster/new · fl-ID → foster/ID · fe-ID → foster/ID/edit
 const pathFor = h => h === 'home' ? '' : h.startsWith('pet-') ? 'pets/' + h.slice(4) : h.startsWith('guide-') ? 'guides/' + h.slice(6) : h === 'foster-new' ? 'foster/new'
   : h.startsWith('fl-') ? 'foster/' + h.slice(3) : h.startsWith('fe-') ? 'foster/' + h.slice(3) + '/edit' : h;
