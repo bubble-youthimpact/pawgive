@@ -226,7 +226,9 @@ h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:400;font-variat
 .quiz-block{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,70px);align-items:start}
 .quiz-block h2{margin:22px 0 22px}
 .quiz-block > div > p{margin:0;font-size:17.5px;max-width:40ch}
-.quiz-divider{border:0;border-top:1px solid var(--line);margin:clamp(56px,8vw,110px) 0}
+.quiz-divider{border:0;border-top:1px solid var(--line);margin:clamp(48px,7vw,90px) 0}
+.rtab-quiz{padding-top:clamp(34px,5vw,50px)}
+.rtab-quiz h2.h-lg{font-size:clamp(30px,4vw,44px)}
 @media (max-width:860px){.quiz-block{grid-template-columns:1fr}}
 .pq{width:100%;font-family:var(--body);color:var(--text)}
 .pq .qcard{background:#fff;border:1px solid var(--sage);border-radius:22px;padding:clamp(24px,4vw,52px);box-shadow:0 4px 20px rgba(0,0,0,.03)}
@@ -888,6 +890,7 @@ button.apply-link{border:0;background:none;padding:0;font:inherit;cursor:pointer
 .rtab-panel .res-sec:first-child{margin-top:clamp(34px,5vw,50px)}
 .rtab-intro{margin:0 0 26px;color:var(--ink-2);font-size:17px}
 @media (max-width:620px){.rtabs button{padding:13px 12px;font-size:15.5px;gap:7px}.rtabs button svg{width:19px;height:19px}}
+@media (max-width:520px){.rtabs{gap:0}.rtabs button{padding:13px 10px;font-size:15px}.rtabs button svg{display:none}}
 
 /* Guide list */
 .gchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(30px,4vw,44px)}
@@ -1042,6 +1045,7 @@ div.prod{cursor:default}
   <symbol id="i-paw" viewBox="0 0 32 32"><g fill="#E2611B" stroke="#fff" stroke-width="1.4"><ellipse cx="16" cy="21" rx="7.5" ry="6.5"/><ellipse cx="7" cy="13" rx="3" ry="3.8"/><ellipse cx="12.5" cy="7.5" rx="3" ry="3.8"/><ellipse cx="19.5" cy="7.5" rx="3" ry="3.8"/><ellipse cx="25" cy="13" rx="3" ry="3.8"/></g></symbol>
   <symbol id="i-homeheart" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 17.6s-3.6-2.2-3.6-4.6a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 2.4-3.6 4.6-3.6 4.6z" fill="currentColor"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8v.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
@@ -1076,7 +1080,7 @@ div.prod{cursor:default}
   <div class="wrap">
     <a class="logo" href="./"><img src="images/logo.webp" alt="Pawgive" style="height:34px;width:auto;display:block"></a>
     <nav class="nav" id="nav">
-      <a href="about">About</a><a href="pets">Pets</a><a href="foster">Foster</a><a href="shelters">Shelters</a><a href="volunteer">Volunteer</a><a href="resources">Resources</a><a href="quiz">Quiz</a><a href="contact">Contact</a>
+      <a href="about">About</a><a href="pets">Pets</a><a href="foster">Foster</a><a href="shelters">Shelters</a><a href="volunteer">Volunteer</a><a href="resources">Resources</a><a href="contact">Contact</a>
     </nav>
     <div class="right">
       <button class="pill-btn lang" id="lang" type="button"><svg><use href="#i-globe"/></svg><span>EN</span></button>
@@ -1094,7 +1098,7 @@ div.prod{cursor:default}
     <button class="mm-close" id="menuClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <div class="mm-lang" role="group" aria-label="Language"><button type="button" data-setlang="en">English</button><button type="button" data-setlang="ko">한국어</button></div>
-  <nav class="mm-links" aria-label="Main"><a href="about"><span>About</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="pets"><span>Pets</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="foster"><span>Foster</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="shelters"><span>Shelters</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="volunteer"><span>Volunteer</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="resources"><span>Resources</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="quiz"><span>Quiz</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="contact"><span>Contact</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
+  <nav class="mm-links" aria-label="Main"><a href="about"><span>About</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="pets"><span>Pets</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="foster"><span>Foster</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="shelters"><span>Shelters</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="volunteer"><span>Volunteer</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="resources"><span>Resources</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="contact"><span>Contact</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
   <div class="mm-account">
     <a class="pill-btn guest" href="signup">Sign Up</a><a class="pill-btn solid guest" href="login">Login</a>
     <a class="pill-btn solid hello member" href="profile" hidden></a>
@@ -1372,6 +1376,7 @@ div.prod{cursor:default}
     <button type="button" role="tab" id="rt-guides" data-rtab="guides" aria-controls="rtab-guides" aria-selected="true"><svg aria-hidden="true"><use href="#i-book"/></svg><span>Guides</span></button>
     <button type="button" role="tab" id="rt-products" data-rtab="products" aria-controls="rtab-products" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Products</span></button>
     <button type="button" role="tab" id="rt-links" data-rtab="links" aria-controls="rtab-links" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-earth"/></svg><span>Websites &amp; Videos</span></button>
+    <button type="button" role="tab" id="rt-quiz" data-rtab="quiz" aria-controls="rtab-quiz" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-quiz"/></svg><span>Quiz</span></button>
   </div>
   <div class="rtab-panel" id="rtab-guides" role="tabpanel" aria-labelledby="rt-guides">
     <div class="gchips" id="gChips" role="group" aria-label="Guide topics"></div>
@@ -1379,35 +1384,33 @@ div.prod{cursor:default}
   </div>
   <div class="rtab-panel" id="rtab-products" role="tabpanel" aria-labelledby="rt-products" hidden><div id="resProducts"></div></div>
   <div class="rtab-panel" id="rtab-links" role="tabpanel" aria-labelledby="rt-links" hidden><div id="resSections"></div></div>
+  <div class="rtab-panel rtab-quiz" id="rtab-quiz" role="tabpanel" aria-labelledby="rt-quiz" hidden>
+  <div class="quiz-block">
+      <div>
+        <span class="eyebrow">Quiz</span>
+        <h2 class="h-lg">Basic Quiz</h2>
+        <p>How well do you know your dog care basics? Take this quick 8-question quiz to test what you've learned from our resource collection.</p>
+        <button class="pill-btn share-btn quiz-share" type="button" data-share="quiz" data-kind="quiz"><svg><use href="#i-share"/></svg><span>Share this quiz</span></button>
+      </div>
+      <div class="pq" id="quiz-basic"></div>
+    </div>
+    <hr class="quiz-divider">
+    <div class="quiz-block">
+      <div>
+        <span class="eyebrow">Trivia</span>
+        <h2 class="h-lg">Trivia Quiz</h2>
+        <p>How much do you really know about dogs? From the oldest breed to the fastest runner, this 12-question trivia quiz covers surprising facts about how dogs see, smell, and even sweat. See how many you can get right!</p>
+        <button class="pill-btn share-btn quiz-share" type="button" data-share="quiz" data-kind="quiz"><svg><use href="#i-share"/></svg><span>Share this quiz</span></button>
+      </div>
+      <div class="pq" id="quiz-trivia"></div>
+    </div>
+  </div>
 </div></section>
 
 <!-- GUIDE (one page per guide: guides/<slug>) -->
 <section class="page" id="p-guide"><div class="wrap gd-wrap">
   <a class="back" id="gdBack" href="resources"><svg width="20" height="20"><use href="#i-back"/></svg><span>All guides</span></a>
   <div id="guideBody"></div>
-</div></section>
-
-<!-- QUIZ -->
-<section class="page" id="p-quiz"><div class="wrap narrow">
-  <div class="quiz-block">
-    <div>
-      <span class="eyebrow">Quiz</span>
-      <h2 class="h-xl">Basic Quiz</h2>
-      <p>How well do you know your dog care basics? Take this quick 8-question quiz to test what you've learned from our resource collection.</p>
-      <button class="pill-btn share-btn quiz-share" type="button" data-share="quiz" data-kind="quiz"><svg><use href="#i-share"/></svg><span>Share this quiz</span></button>
-    </div>
-    <div class="pq" id="quiz-basic"></div>
-  </div>
-  <hr class="quiz-divider">
-  <div class="quiz-block">
-    <div>
-      <span class="eyebrow">Trivia</span>
-      <h2 class="h-xl">Trivia Quiz</h2>
-      <p>How much do you really know about dogs? From the oldest breed to the fastest runner, this 12-question trivia quiz covers surprising facts about how dogs see, smell, and even sweat. See how many you can get right!</p>
-      <button class="pill-btn share-btn quiz-share" type="button" data-share="quiz" data-kind="quiz"><svg><use href="#i-share"/></svg><span>Share this quiz</span></button>
-    </div>
-    <div class="pq" id="quiz-trivia"></div>
-  </div>
 </div></section>
 
 <!-- CONTACT -->
@@ -1762,7 +1765,7 @@ div.prod{cursor:default}
         <div><h4>Account</h4><a href="signup">Sign up</a><a href="login">Login</a></div>
         <div class="foot-contact"><h4>Get in touch</h4>
           <a href="mailto:pawgive.official@gmail.com" class="ig-link mail-link" id="footEmail"><svg class="ig"><use href="#i-mail"/></svg><span data-bind="email"></span></a>
-          <a href="https://www.instagram.com/pawgive" target="_blank" rel="noopener" class="ig-link"><svg class="ig"><use href="#i-ig"/></svg><span data-bind="instagram"></span></a>
+          <a href="https://www.instagram.com/pawgive.official" target="_blank" rel="noopener" class="ig-link"><svg class="ig"><use href="#i-ig"/></svg><span data-bind="instagram"></span></a>
         </div>
       </nav>
     </div>
@@ -1803,7 +1806,7 @@ div.prod{cursor:default}
    ===================================================================== */
 const SITE = {
   email: "pawgive.official@gmail.com",
-  instagram: "@pawgive"
+  instagram: "@pawgive.official"
 };
 
 const TEAM = [
@@ -3290,13 +3293,26 @@ let resTab = 'guides';
 function showRtab(name) {
   resTab = name;
   document.querySelectorAll('.rtabs [data-rtab]').forEach(b => { const on = b.dataset.rtab === name; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-  ['guides', 'products', 'links'].forEach(n => $('#rtab-' + n).hidden = n !== name);
+  ['guides', 'products', 'links', 'quiz'].forEach(n => $('#rtab-' + n).hidden = n !== name);
+  rtabIntoView();
 }
-$('.rtabs').addEventListener('click', e => { const b = e.target.closest('[data-rtab]'); if (b) showRtab(b.dataset.rtab); });
+// On narrow screens the tab row scrolls sideways: keep the chosen tab in view
+function rtabIntoView() {
+  const bar = $('.rtabs'), sel = bar.querySelector('[aria-selected="true"]');
+  if (sel && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, sel.offsetLeft - bar.offsetLeft - (bar.clientWidth - sel.offsetWidth) / 2);
+}
+// The Quiz tab has its own address (/quiz), so quiz links and shares open straight on it
+function rtabUrl(name) {
+  const h = name === 'quiz' ? 'quiz' : 'resources';
+  if (currentRoute === h) return;
+  currentRoute = h; document.title = `${tx(...TITLES[h])} | Pawgive`;
+  if (!IS_PREVIEW) try { history.pushState({ h }, '', BASE + pathFor(h)); } catch (e) {}
+}
+$('.rtabs').addEventListener('click', e => { const b = e.target.closest('[data-rtab]'); if (b) { showRtab(b.dataset.rtab); rtabUrl(b.dataset.rtab); } });
 $('.rtabs').addEventListener('keydown', e => {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
   const tabs = [...document.querySelectorAll('.rtabs [data-rtab]')], i = tabs.findIndex(b => b.dataset.rtab === resTab);
-  const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; showRtab(next.dataset.rtab); next.focus();
+  const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; showRtab(next.dataset.rtab); rtabUrl(next.dataset.rtab); next.focus();
 });
 
 // ----- One guide page -----
@@ -4471,6 +4487,8 @@ function route(h, push) {
     else if (auth && !user && authReady) { if (h !== 'profile') afterLogin = h; page = canon = 'login'; }
     else if (h === 'admin' && user && !isAdmin()) page = '404';
   }
+  if (h === 'quiz') { page = 'resources'; showRtab('quiz'); }
+  else if (h === 'resources' && resTab === 'quiz') showRtab('guides');
   if (page === h) {
     if (h.startsWith('pet-')) {
       if (!PETS.some(p => p.id === h.slice(4))) page = '404';
@@ -4501,13 +4519,14 @@ function route(h, push) {
   if (page === 'admin' && isAdmin()) loadAdmin();
   if (page !== 'fpost') foFormFor = null;
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'p-' + page));
+  if (page === 'resources') rtabIntoView();
   const navKey = hrefFor(page === 'pet' ? 'pets' : page === 'guide' ? 'resources' : page === 'flisting' || page === 'fpost' ? 'foster' : page);
   document.querySelectorAll('#nav a, .foot-cols a, .mm-links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === navKey));
   // Page title (a foster listing sets its own once it loads)
   if (page !== 'flisting' && !(page === 'fpost' && h.startsWith('fe-'))) {
     const p = page === 'pet' ? PETS.find(x => x.id === h.slice(4)) : null;
     const gd = page === 'guide' ? guideBySlug(h.slice(6)) : null;
-    const t = p ? L(p, "name") : gd ? tx(...gd.title) : TITLES[page] ? tx(...TITLES[page]) : '';
+    const t = p ? L(p, "name") : gd ? tx(...gd.title) : TITLES[h === 'quiz' ? 'quiz' : page] ? tx(...TITLES[h === 'quiz' ? 'quiz' : page]) : '';
     document.title = t ? `${t} | Pawgive` : (LANG === 'ko' ? '포기브 Pawgive' : 'Pawgive | Find your companion');
   }
   // Address bar: a new entry for clicks, a fix-up when we were redirected (e.g. profile → login)
