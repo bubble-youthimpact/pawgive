@@ -3818,6 +3818,17 @@ function updateAccountUI(user) {
 }
 let db = null;
 try { if (auth && firebase.firestore) db = firebase.firestore(); } catch (e) { db = null; }
+// Visit counter: every page load (refreshes too) adds 1.
+// Firebase console → Firestore → stats/visits (all-time total) and visitsByDay/YYYY-MM-DD (per day, Korea time).
+(function countVisit() {
+  try {
+    const FV = db && firebase.firestore.FieldValue;
+    if (!FV || !FV.increment) return;
+    const day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+    db.collection('stats').doc('visits').set({ total: FV.increment(1) }, { merge: true }).catch(() => {});
+    db.collection('visitsByDay').doc(day).set({ count: FV.increment(1), date: day }, { merge: true }).catch(() => {});
+  } catch (e) {}
+})();
 const favDoc = () => db.collection('users').doc(auth.currentUser.uid);
 async function loadFavs(user) {
   FAVS = new Set();

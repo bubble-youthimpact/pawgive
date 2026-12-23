@@ -92,6 +92,22 @@ service cloud.firestore {
       allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
     }
 
+    // Visit counter: anyone can add exactly 1 per page load; only admins can read (the Firebase console always can)
+    match /stats/{id} {
+      allow read: if isAdmin();
+      allow create: if id == 'visits' && request.resource.data.keys().hasOnly(['total']) && request.resource.data.total == 1;
+      allow update: if id == 'visits' && request.resource.data.keys().hasOnly(['total'])
+        && request.resource.data.total == resource.data.total + 1;
+    }
+    match /visitsByDay/{day} {
+      allow read: if isAdmin();
+      allow create: if day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.keys().hasOnly(['count', 'date'])
+        && request.resource.data.count == 1 && request.resource.data.date == day;
+      allow update: if request.resource.data.keys().hasOnly(['count', 'date'])
+        && request.resource.data.count == resource.data.count + 1 && request.resource.data.date == day;
+    }
+
     // Reports: any logged-in member can send one; only admins can read them
     match /reports/{id} {
       allow create: if signedIn() && request.resource.data.reporterUid == request.auth.uid
