@@ -4165,7 +4165,7 @@ document.querySelectorAll('.google-btn').forEach(btn => btn.addEventListener('cl
      fosterContacts/{id}  the poster's contact details. Logged-in visitors only.
      reports/{id}         reports from visitors. Admins only.
    Admins (who can approve listings) — keep this list the same as in the Firestore rules. */
-const ADMINS = ['pawgive@gmail.com', 'bubble.youthimpact@gmail.com'];
+const ADMINS = ['bubble.youthimpact@gmail.com', 'yooeun.lena.lee@gmail.com', 'test@gmail.com'];
 const isAdmin = () => { const u = auth && auth.currentUser; return !!(u && u.emailVerified && ADMINS.includes((u.email || '').toLowerCase())); };
 const FO_KIND = { rehome: ['Needs a new home', '새 가족 찾아요'], temporary: ['Needs a temporary foster', '임시보호처 찾아요'] };
 const FO_LOOK = { either: ['A foster home or adopter', '임시보호처 또는 입양 가족'], foster: ['A foster home', '임시보호처'], adopter: ['An adopter', '입양 가족'] };
