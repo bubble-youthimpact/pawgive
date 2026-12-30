@@ -950,6 +950,9 @@ button.apply-link{border:0;background:none;padding:0;font:inherit;cursor:pointer
 .gd-head .g-meta{margin:22px 0 0}
 .gd-head h1{margin:12px 0 0;font-size:clamp(32px,5vw,50px);line-height:1.12;color:var(--ink)}
 .gd-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.gd-orig{display:block;width:100%;max-width:560px;margin:24px auto 0;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 8px 24px rgba(20,40,20,.08)}
+.gd-orig[hidden]{display:none}
+.gd-orig img{display:block;width:100%;height:auto}
 .gd-acts .pill-btn{padding:10px 20px;font-size:15.5px;gap:8px}
 .gd-acts .pill-btn > svg{width:18px;height:18px}
 .gd-progress{display:flex;align-items:center;gap:16px;margin:clamp(36px,5vw,52px) 0 18px;font-size:15px;font-weight:600;color:var(--ink-2)}
@@ -3595,6 +3598,7 @@ function drawDecide(node) {
       DECIDE[to] ? `<button type="button" class="pill-btn" data-dnext="${to}">${tx(...t)}</button>`
         : `<a class="pill-btn" href="${to}"${flag === 'surr' ? ' data-surr' : flag ? ` data-rtab-go="${flag}"` : ''}>${tx(...t)} <svg width="18" height="18"><use href="#i-arrow"/></svg></a>`).join('')}<button type="button" class="gd-reset" data-dnext="q1">${tx('Start over', '처음부터')}</button></div>`;
 }
+let gdHideOrig = false;
 function renderGuide(slug) {
   const g = guideBySlug(slug); gView = g;
   const st = stateFor(slug), i = GUIDES.indexOf(g), prev = GUIDES[i - 1], next = GUIDES[i + 1];
@@ -3605,7 +3609,8 @@ function renderGuide(slug) {
       <p class="g-meta">${tx(...cat.t)} · ${gmeta(g)}</p>
       <h1>${esc(tx(...g.title))}</h1>
       <p class="lead">${esc(tx(...g.intro))}</p>
-      <div class="gd-acts">${shareBtn('guide-' + slug, tx(...g.title))}<button type="button" class="pill-btn" data-gdview>${ico('i-img')}<span>${tx('View original guide', '원본 가이드 보기')}</span></button></div>
+      <div class="gd-acts">${shareBtn('guide-' + slug, tx(...g.title))}<button type="button" class="pill-btn" data-gdtoggle aria-expanded="${!gdHideOrig}" aria-controls="gdOrig">${ico('i-img')}<span>${gdHideOrig ? tx('Show original guide', '원본 가이드 보기') : tx('Hide original guide', '원본 가이드 숨기기')}</span></button></div>
+      <button type="button" class="gd-orig" id="gdOrig" data-gdview${gdHideOrig ? ' hidden' : ''} aria-label="${tx('Open the original guide full size', '원본 가이드 크게 보기')}"><img src="${esc(LANG === 'ko' && g.img_ko ? g.img_ko : g.img)}" alt="${esc(tx(...g.title))}" loading="lazy"></button>
     </header>
     <div class="gd-progress" id="gdProg">${progressHtml(g, st)}</div>
     <ol class="gd-steps" id="gdSteps">${g.steps.map((sp, k) => stepHtml(g, sp, k, st)).join('')}</ol>
@@ -3633,6 +3638,8 @@ $('#guideBody').addEventListener('click', e => {
   if (e.target.closest('.gd-reset') && g.tool.type === 'check') { st.checks = []; gStore.set(g.slug, st); $('#gdTool').innerHTML = toolHtml(g, st); return; }
   const d = e.target.closest('[data-dnext]');
   if (d) { st.node = d.dataset.dnext; gStore.set(g.slug, st); drawDecide(st.node); return; }
+  const tg = e.target.closest('[data-gdtoggle]');
+  if (tg) { gdHideOrig = !gdHideOrig; $('#gdOrig').hidden = gdHideOrig; tg.setAttribute('aria-expanded', !gdHideOrig); tg.querySelector('span').textContent = gdHideOrig ? tx('Show original guide', '원본 가이드 보기') : tx('Hide original guide', '원본 가이드 숨기기'); return; }
   if (e.target.closest('[data-gdview]')) { openViewer(LANG === 'ko' && g.img_ko ? g.img_ko : g.img, tx(...g.title)); return; }
 });
 $('#guideBody').addEventListener('change', e => {
