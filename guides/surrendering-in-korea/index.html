@@ -561,6 +561,7 @@ html[lang=ko] .lang-en,html:not([lang=ko]) .lang-ko{display:none!important}
 .fo-badge.safe{background:#E4ECF7;color:#244A7A}
 .fo-card .fo-badge{position:absolute;top:12px;left:12px;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .fo-card .fo-meta{margin:6px 0 0;font-size:14.5px;color:var(--muted);display:block;-webkit-line-clamp:unset}
+.fo-ig{display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0}.fo-ig svg{width:13px;height:13px}
 .fo-sample{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;flex:none}
 .fo-empty{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--surface);border-radius:22px;color:var(--ink-2)}
 .fo-empty .pill-btn{margin-top:18px}
@@ -1797,7 +1798,7 @@ div.prod{cursor:default}
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
-<script src="data/listings.js?v=6efb9acfd5"></script>
+<script src="data/listings.js?v=179a3badf7"></script>
 <script>
 /* =====================================================================
    DATA — replace the [placeholders] below with your real content.
@@ -3982,6 +3983,13 @@ const FO_SAMPLES = [
 
 
 
+/* ---------- Listings shared from foster carers' Instagram accounts (data/listings.js → PG_FOSTER_EXT) ---------- */
+const FO_EXT = window.PG_FOSTER_EXT || [];
+const foN = f => (LANG === 'ko' && f.name_ko) || f.name;
+const foS = f => (LANG === 'ko' && f.story_ko) || f.story;
+const foC = f => (LANG === 'ko' && f.care_ko !== undefined ? f.care_ko : f.care) || '';
+const foB = f => (LANG === 'ko' && f.breed_ko) || f.breed;
+
 /* ---------- Public list ---------- */
 let FOSTERS = [], foLoaded = false, foShown = PAGE;
 const FF = { kind: '', species: '', region: '' };
@@ -3999,9 +4007,9 @@ function fosterCard(f) {
   return `<article class="card pet-card fo-card" tabindex="0" data-fl="${esc(f.id)}">
     <span class="fo-badge ${esc(f.kind)}">${esc(T2(FO_KIND, f.kind))}</span>
     <div class="pet-img${f.thumb ? '' : ' ph'}">${foThumb(f, f.name)}</div>
-    <div class="body"><div class="row"><h3>${esc(f.name)}</h3>${f.sample ? `<span class="fo-sample">${tx('Sample', '예시')}</span>` : ''}</div>
+    <div class="body"><div class="row"><h3>${esc(foN(f))}</h3>${f.sample ? `<span class="fo-sample">${tx('Sample', '예시')}</span>` : f.ext ? `<span class="fo-sample fo-ig">${ico('i-ig')}Instagram</span>` : ''}</div>
     <p class="fo-meta">${esc([T2(FO_SPECIES, f.species), regionLabel(f.region)].filter(Boolean).join(' · '))}</p>
-    <p>${esc(f.story)}</p></div></article>`;
+    <p>${esc(foS(f))}</p></div></article>`;
 }
 function renderFosters() {
   foSetOptions('kind', tx('All listings', '모든 게시글'), Object.entries(FO_KIND).map(([k, v]) => [k, tx(...v)]));
@@ -4017,12 +4025,13 @@ function renderFosters() {
   more.textContent = LANG === 'ko' ? `더 보기 (${list.length - foShown}마리 더)` : `Show more (${list.length - foShown} more)`;
 }
 async function loadFosters(force) {
-  if (!db) { FOSTERS = FO_SAMPLES; foLoaded = true; return renderFosters(); }
+  const byNew = (a, b) => tsMs(b.approvedAt || b.createdAt) - tsMs(a.approvedAt || a.createdAt);
+  if (!db) { FOSTERS = FO_SAMPLES.concat([...FO_EXT].sort(byNew)); foLoaded = true; return renderFosters(); }
   if (foLoaded && !force) return renderFosters();
   $('#fosterGrid').innerHTML = `<p class="empty">${tx('Loading listings…', '게시글을 불러오는 중…')}</p>`;
   try {
     const snap = await db.collection('fosters').where('status', '==', 'approved').get();
-    FOSTERS = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tsMs(b.approvedAt || b.createdAt) - tsMs(a.approvedAt || a.createdAt));
+    FOSTERS = snap.docs.map(d => ({ id: d.id, ...d.data() })).concat(FO_EXT).sort(byNew);
     foLoaded = true; renderFosters();
   } catch (e) {
     console.warn('Foster listings:', e);
@@ -4040,20 +4049,20 @@ let flToken = 0, flView = null;
 async function renderListing(id) {
   const tok = ++flToken, box = $('#flDetail');
   box.innerHTML = `<p class="empty">${tx('Loading…', '불러오는 중…')}</p>`;
-  let f = FO_SAMPLES.find(x => x.id === id) || null;
+  let f = FO_SAMPLES.find(x => x.id === id) || FO_EXT.find(x => x.id === id) || null;
   if (!f && db) {
     try { const d = await db.collection('fosters').doc(id).get(); if (d.exists) f = { id, ...d.data() }; } catch (e) { f = null; }
   }
   if (tok !== flToken) return;
-  if (!f || (!db && !f.sample)) {
+  if (!f || (!db && !f.sample && !f.ext)) {
     flView = null;
     box.innerHTML = `<div class="fo-empty" style="grid-column:1/-1">${tx('This listing isn’t available. It may have been placed, removed, or still be waiting for review.', '이 게시글은 볼 수 없어요. 이미 완료되었거나, 삭제되었거나, 아직 검토 중일 수 있어요.')}<br><a class="pill-btn solid" href="foster">${tx('See all foster listings', '임시보호 게시글 모두 보기')}</a></div>`;
     return;
   }
-  document.title = `${f.name} | Pawgive`;
-  flView = { id, f, photos: f.sample ? f.photos : (f.thumb ? [f.thumb] : []), contact: f.sample ? f.contact : null, contactLoaded: !!f.sample };
+  document.title = `${foN(f)} | Pawgive`;
+  flView = { id, f, photos: f.sample || f.ext ? f.photos : (f.thumb ? [f.thumb] : []), contact: f.sample ? f.contact : null, contactLoaded: !!(f.sample || f.ext) };
   drawListing();
-  if (f.sample) return;
+  if (f.sample || f.ext) return;
   try { const p = await db.collection('fosterPhotos').doc(id).get(); if (p.exists && (p.data().photos || []).length) flView.photos = p.data().photos; } catch (e) {}
   if (auth && auth.currentUser) { try { const c = await db.collection('fosterContacts').doc(id).get(); flView.contact = c.exists ? c.data() : null; } catch (e) {} }
   flView.contactLoaded = true;
@@ -4080,32 +4089,35 @@ function drawListing() {
     : tx('This listing is marked as placed and is hidden from the Foster page.', '완료로 표시되어 임시보호 페이지에서 숨겨진 게시글이에요.')}</p>` : '';
   $('#flDetail').innerHTML = `
     <div class="fl-gallery">
-      <div class="fl-main${photos[0] ? '' : ' ph'}">${photos[0] ? `<img id="flMain" src="${esc(photos[0])}" alt="${esc(f.name)}">` : '<svg><use href="#i-img"/></svg>'}</div>
+      <div class="fl-main${photos[0] ? '' : ' ph'}">${photos[0] ? `<img id="flMain" src="${esc(photos[0])}" alt="${esc(foN(f))}">` : '<svg><use href="#i-img"/></svg>'}</div>
       ${photos.length > 1 ? `<div class="fl-thumbs">${photos.map((p, i) => `<button type="button" data-ph="${i}" class="${i ? '' : 'on'}" aria-label="${tx('Photo', '사진')} ${i + 1}"><img src="${esc(p)}" alt=""></button>`).join('')}</div>` : ''}
     </div>
     <div>
       ${stateNote}
       <span class="fo-badge ${esc(f.kind)}">${esc(T2(FO_KIND, f.kind))}</span>
-      <div class="head"><h1>${esc(f.name)}</h1>${f.status === 'approved' || f.sample ? `<div class="head-acts">${shareBtn('fl-' + flView.id, f.name, true)}</div>` : ''}</div>
-      <div class="facts"><span>${ico('i-cal')}${esc(T2(FO_AGE, f.age))}</span><span>${ico('i-sex')}${esc(T2(FO_SEX, f.sex))}</span>${sizeTxt ? `<span>${ico('i-ruler')}${esc(sizeTxt)}</span>` : ''}${where ? `<span>${ico('i-pin')}${esc(where)}</span>` : ''}</div>
+      <div class="head"><h1>${esc(foN(f))}</h1>${f.status === 'approved' || f.sample ? `<div class="head-acts">${shareBtn('fl-' + flView.id, foN(f), true)}</div>` : ''}</div>
+      <div class="facts">${f.age ? `<span>${ico('i-cal')}${esc(T2(FO_AGE, f.age))}</span>` : ''}<span>${ico('i-sex')}${esc(T2(FO_SEX, f.sex))}</span>${sizeTxt ? `<span>${ico('i-ruler')}${esc(sizeTxt)}</span>` : ''}${where ? `<span>${ico('i-pin')}${esc(where)}</span>` : ''}</div>
       <dl class="fl-info">
         <div><dt>${tx('Species', '종')}</dt><dd>${esc(T2(FO_SPECIES, f.species))}</dd></div>
-        <div><dt>${tx('Breed', '품종')}</dt><dd>${esc(f.breed || tx('Unknown', '모름'))}</dd></div>
+        <div><dt>${tx('Breed', '품종')}</dt><dd>${esc(foB(f) || tx('Unknown', '모름'))}</dd></div>
         ${f.kind === 'temporary'
           ? `<div><dt>${tx('Foster period', '임시보호 기간')}</dt><dd>${esc(T2(FO_DUR, f.duration))}${f.startDate ? `<br><span style="color:var(--muted);font-size:15px">${tx('From', '시작일')} ${esc(fmtDate(f.startDate))}</span>` : ''}</dd></div>`
           : `<div><dt>${tx('Looking for', '찾는 곳')}</dt><dd>${esc(T2(FO_LOOK, f.lookingFor || 'either'))}</dd></div>`}
         <div><dt>${tx('Health', '건강')}</dt><dd class="fl-chips">${chip(f.vaccinated, 'Vaccinated', '예방접종')}${chip(f.neutered, 'Neutered', '중성화')}${chip(f.registered, 'Registered', '동물등록')}</dd></div>
       </dl>
-      <h2>${tx('About', '소개')}</h2><p class="txt">${esc(f.story)}</p>
-      ${f.care ? `<h2>${tx('Care notes', '돌봄 메모')}</h2><p class="txt">${esc(f.care)}</p>` : ''}
+      <h2>${tx('About', '소개')}</h2><p class="txt">${esc(foS(f))}</p>
+      ${foC(f) ? `<h2>${tx('Care notes', '돌봄 메모')}</h2><p class="txt">${esc(foC(f))}</p>` : ''}
       <div class="fl-contact">
-        <h3>${tx('Contact', '연락하기')} ${esc(f.ownerName || '')}</h3>
-        ${!signedIn ? `<p>${tx(`Log in to see how to contact the person caring for ${esc(f.name)}.`, `로그인하면 ${esc(f.name)}의 보호자에게 연락하는 방법을 볼 수 있어요.`)}</p><a class="pill-btn solid" href="login">${tx('Log in', '로그인')}</a>`
+        <h3>${f.ext ? tx('Contact on Instagram', '인스타그램으로 문의하기') : `${tx('Contact', '연락하기')} ${esc(f.ownerName || '')}`}</h3>
+        ${f.ext ? `<p>${tx(`${esc(foN(f))} is being fostered by <a href="https://www.instagram.com/${esc(f.source.instagram)}/" target="_blank" rel="noopener">@${esc(f.source.instagram)}</a>. This listing was put together from their public posts — please check their account for the latest news before you get in touch.`, `${esc(foN(f))}는 <a href="https://www.instagram.com/${esc(f.source.instagram)}/" target="_blank" rel="noopener">@${esc(f.source.instagram)}</a>에서 임시보호 중이에요. 공개 게시물을 바탕으로 정리한 글이니, 문의 전에 계정에서 최신 소식을 확인해 주세요.`)}</p>
+          <p class="lbl" style="margin-top:14px">${tx('Adoption and foster enquiries', '입양·임보 문의')}</p>
+          <ul>${f.source.contacts.map(h => `<li>${ico('i-ig')}<a href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noopener">@${esc(h)}</a></li>`).join('')}</ul>`
+        : !signedIn ? `<p>${tx(`Log in to see how to contact the person caring for ${esc(f.name)}.`, `로그인하면 ${esc(f.name)}의 보호자에게 연락하는 방법을 볼 수 있어요.`)}</p><a class="pill-btn solid" href="login">${tx('Log in', '로그인')}</a>`
           : !contactLoaded ? `<p>${tx('Loading…', '불러오는 중…')}</p>`
           : contactRows ? `<ul>${contactRows}</ul>` : `<p>${tx('Contact details aren’t available for this listing.', '이 게시글의 연락처를 볼 수 없어요.')}</p>`}
         <p class="fl-safe">${tx('Pawgive doesn’t verify the people who post listings. Meet somewhere safe, ask for the pet’s health records, agree on care in writing, and never send money in advance. Sales and rehoming fees aren’t allowed.', '포기브는 게시자의 신원을 확인하지 않아요. 안전한 곳에서 만나고, 건강 기록을 확인하고, 돌봄 조건은 글로 남겨 두세요. 미리 돈을 보내지 마세요. 판매나 분양비 요구는 허용되지 않아요.')}</p>
       </div>
-      <p class="fl-posted"><span>${tx('Posted', '게시일')} ${esc(fmtDate(f.createdAt))}</span>${own || f.sample ? '' : `<button type="button" class="text-btn" id="flReportBtn">${tx('Report this listing', '게시글 신고하기')}</button>`}</p>
+      <p class="fl-posted"><span>${tx('Posted', '게시일')} ${esc(fmtDate(f.createdAt))}</span>${own || f.sample || f.ext ? '' : `<button type="button" class="text-btn" id="flReportBtn">${tx('Report this listing', '게시글 신고하기')}</button>`}</p>
       <form class="fl-report" id="flReport" hidden>
         <select id="flReason" aria-label="${tx('Reason', '신고 사유')}">
           <option value="selling">${tx('Selling the animal or asking for money', '동물 판매 또는 금전 요구')}</option>
