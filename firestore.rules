@@ -7,7 +7,7 @@ service cloud.firestore {
     // Pawgive admins: keep this list the same as ADMINS in index.html
     function isAdmin() {
       return signedIn() && request.auth.token.email_verified == true
-        && request.auth.token.email in ['bubble.youthimpact@gmail.com', 'yooeun.lena.lee@gmail.com', 'test@gmail.com'];
+        && request.auth.token.email in ['bubble.youthimpact@gmail.com', 'yooeun.lena.lee@gmail.com'];
     }
     function listing(id) { return get(/databases/$(database)/documents/fosters/$(id)).data; }
     function validListing(d) {

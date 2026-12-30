@@ -4165,7 +4165,7 @@ document.querySelectorAll('.google-btn').forEach(btn => btn.addEventListener('cl
      fosterContacts/{id}  the poster's contact details. Logged-in visitors only.
      reports/{id}         reports from visitors. Admins only.
    Admins (who can approve listings) — keep this list the same as in the Firestore rules. */
-const ADMINS = ['bubble.youthimpact@gmail.com', 'yooeun.lena.lee@gmail.com', 'test@gmail.com'];
+const ADMINS = ['bubble.youthimpact@gmail.com', 'yooeun.lena.lee@gmail.com'];
 const isAdmin = () => { const u = auth && auth.currentUser; return !!(u && u.emailVerified && ADMINS.includes((u.email || '').toLowerCase())); };
 const FO_KIND = { rehome: ['Needs a new home', '새 가족 찾아요'], temporary: ['Needs a temporary foster', '임시보호처 찾아요'] };
 const FO_LOOK = { either: ['A foster home or adopter', '임시보호처 또는 입양 가족'], foster: ['A foster home', '임시보호처'], adopter: ['An adopter', '입양 가족'] };
@@ -4773,7 +4773,16 @@ function renderMyListings() {
 /* ---------- Admin ---------- */
 let adTab = 'pending', AD = [], AD_REPORTS = [], AD_MSGS = [], AD_APPS = [];
 async function loadAdmin() {
-  if (!db || !isAdmin()) return;
+  if (!db) return;
+  if (!isAdmin()) {
+    const u = auth && auth.currentUser;
+    $('#adTabs').innerHTML = ''; $('#adList').innerHTML = '';
+    if (!u) return;
+    const email = (u.email || '').toLowerCase();
+    return note('#adMsg', !ADMINS.includes(email)
+      ? tx(`${email} isn’t on the admin list. Log in with an admin account.`, `${email} 계정은 관리자 목록에 없어요. 관리자 계정으로 로그인해 주세요.`)
+      : tx(`${email} hasn’t been verified yet. Open the verification email sent to this address and click the link, then log out and back in.`, `${email} 계정의 이메일 인증이 아직 안 됐어요. 이 주소로 온 인증 메일의 링크를 누른 뒤, 로그아웃했다가 다시 로그인해 주세요.`));
+  }
   $('#adList').innerHTML = `<p class="empty">${tx('Loading…', '불러오는 중…')}</p>`;
   try {
     const [s, r, q, sa] = await Promise.all([db.collection('fosters').get(), db.collection('reports').get(),
@@ -4955,7 +4964,6 @@ function route(h, push) {
     const user = auth && auth.currentUser;
     if (!auth && (h === 'profile' || h === 'admin')) page = canon = 'login';        // preview: no accounts
     else if (auth && !user && authReady) { if (h !== 'profile') afterLogin = h; page = canon = 'login'; }
-    else if (h === 'admin' && user && !isAdmin()) page = '404';
   }
   if (h === 'quiz') { page = 'resources'; showRtab('quiz'); }
   else if (h === 'resources' && resTab === 'quiz') showRtab('guides');
@@ -4989,7 +4997,7 @@ function route(h, push) {
   if (page === 'profile' && auth && auth.currentUser) { renderProfile(); loadMyListings(); }
   if (page === 'foster') loadFosters();
   if (page === 'lost') loadLost();
-  if (page === 'admin' && isAdmin()) loadAdmin();
+  if (page === 'admin') loadAdmin();
   if (page !== 'fpost') foFormFor = null;
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'p-' + page));
   if (page === 'resources') rtabIntoView();
