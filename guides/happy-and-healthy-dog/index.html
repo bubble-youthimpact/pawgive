@@ -175,7 +175,22 @@ h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:400;font-variat
 .pet-img img{width:100%;height:100%;object-fit:cover;display:block}
 .pet-card .ph{aspect-ratio:1/1}
 .pet-card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#petMore[hidden],#shelterMore[hidden]{display:none}
+#petMore[hidden],#shelterMore[hidden],#foMore[hidden],#loMore[hidden]{display:none}
+.nav a{white-space:nowrap}
+.nav{gap:clamp(22px,2.6vw,38px);align-items:center}
+.nd{position:relative}
+.nd-btn{font:inherit;font-size:17px;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:7px;transition:text-decoration-color .15s,opacity .15s}
+.nd-btn:hover{opacity:.75}
+.nd.on .nd-btn{text-decoration-color:var(--ink)}
+.nd-chev{transition:transform .15s}
+.nd.open .nd-chev{transform:rotate(180deg)}
+.nd-menu{position:absolute;top:100%;left:-18px;min-width:190px;padding:8px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(20,40,20,.12);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;z-index:60}
+.nd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nd.open .nd-menu{opacity:1;visibility:visible;transform:none}
+@media (hover:hover){.nd:hover .nd-menu{opacity:1;visibility:visible;transform:none}.nd:hover .nd-chev{transform:rotate(180deg)}}
+.nav .nd-menu a{padding:11px 14px;border-radius:10px;text-decoration:none;font-size:16px}
+.nav .nd-menu a:hover{background:var(--surface);opacity:1}
+.nav .nd-menu a.on{background:var(--surface);font-weight:600}
 @media (max-width:620px){#s-region{grid-column:1/-1}}
 .pet-card .body{padding:18px 20px 24px}
 .pet-card .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -561,6 +576,18 @@ html[lang=ko] .lang-en,html:not([lang=ko]) .lang-ko{display:none!important}
 .fo-badge.safe{background:#E4ECF7;color:#244A7A}
 .fo-card .fo-badge{position:absolute;top:12px;left:12px;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .fo-card .fo-meta{margin:6px 0 0;font-size:14.5px;color:var(--muted);display:block;-webkit-line-clamp:unset}
+.lo-posts{display:flex;gap:10px;flex-wrap:wrap}
+.lo-guide{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0 40px}
+.lo-guide .card{padding:24px 26px}
+.lo-guide ol{margin:16px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:9px;font-size:16px;line-height:1.55}
+.lo-guide a{text-decoration:underline;text-underline-offset:3px}
+.lo-badge{display:inline-flex;align-items:center;border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap}
+.lo-badge.lost{background:#F8DCD6;color:#8A2A16}
+.lo-badge.found{background:#E4ECF7;color:#244A7A}
+.lo-badge.reunited{background:#DCE6DA;color:#1E4218}
+.fo-card .lo-badge{position:absolute;top:12px;left:12px;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.lo-owner{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:760px){.lo-guide{grid-template-columns:1fr}}
 .fo-ig{display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0}.fo-ig svg{width:13px;height:13px}
 .fo-sample{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;flex:none}
 .fo-empty{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--surface);border-radius:22px;color:var(--ink-2)}
@@ -1081,7 +1108,7 @@ div.prod{cursor:default}
   <div class="wrap">
     <a class="logo" href="./"><img src="images/logo.webp" alt="Pawgive" style="height:34px;width:auto;display:block"></a>
     <nav class="nav" id="nav">
-      <a href="about">About</a><a href="pets">Pets</a><a href="foster">Foster</a><a href="shelters">Shelters</a><a href="volunteer">Volunteer</a><a href="resources">Resources</a><a href="contact">Contact</a>
+      <a href="about">About</a><div class="nd"><button class="nd-btn" type="button" aria-expanded="false"><span class="lang-en">Adopt</span><span class="lang-ko">입양하기</span><svg class="nd-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nd-menu"><a href="pets">Pets</a><a href="shelters">Shelters</a></div></div><div class="nd"><button class="nd-btn" type="button" aria-expanded="false"><span class="lang-en">Help out</span><span class="lang-ko">도움 주기</span><svg class="nd-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nd-menu"><a href="foster">Foster</a><a href="lost">Lost &amp; Found</a><a href="volunteer">Volunteer</a></div></div><a href="resources">Resources</a><a href="contact">Contact</a>
     </nav>
     <div class="right">
       <button class="pill-btn lang" id="lang" type="button"><svg><use href="#i-globe"/></svg><span>EN</span></button>
@@ -1099,7 +1126,7 @@ div.prod{cursor:default}
     <button class="mm-close" id="menuClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <div class="mm-lang" role="group" aria-label="Language"><button type="button" data-setlang="en">English</button><button type="button" data-setlang="ko">한국어</button></div>
-  <nav class="mm-links" aria-label="Main"><a href="about"><span>About</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="pets"><span>Pets</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="foster"><span>Foster</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="shelters"><span>Shelters</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="volunteer"><span>Volunteer</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="resources"><span>Resources</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="contact"><span>Contact</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
+  <nav class="mm-links" aria-label="Main"><a href="about"><span>About</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="pets"><span>Pets</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="foster"><span>Foster</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="lost"><span>Lost &amp; Found</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="shelters"><span>Shelters</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="volunteer"><span>Volunteer</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="resources"><span>Resources</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="contact"><span>Contact</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
   <div class="mm-account">
     <a class="pill-btn guest" href="signup">Sign Up</a><a class="pill-btn solid guest" href="login">Login</a>
     <a class="pill-btn solid hello member" href="profile" hidden></a>
@@ -1325,6 +1352,115 @@ div.prod{cursor:default}
     <label class="fp-agree"><input type="checkbox" id="fp-agree"><span class="lang-en">I confirm this information is accurate, and that I’m not selling this animal or asking for a rehoming fee. I agree to the <a href="terms">Terms of Service</a>.</span><span class="lang-ko">입력한 정보가 사실이며, 이 동물을 판매하거나 분양비를 받지 않음을 확인합니다. <a href="terms">이용약관</a>에 동의합니다.</span></label>
     <button class="pill-btn solid wide-btn" id="fpSubmit" type="submit">Submit for review</button>
     <p class="form-msg" id="fpMsg" hidden></p>
+  </form>
+</div></section>
+
+<!-- LOST & FOUND -->
+<section class="page" id="p-lost"><div class="wrap">
+  <div class="fo-top">
+    <div>
+      <span class="eyebrow"><span class="lang-en">Lost &amp; Found</span><span class="lang-ko">실종·보호</span></span>
+      <h1 class="h-xl" style="margin-top:22px"><span class="lang-en">Help lost pets get home.</span><span class="lang-ko">잃어버린 아이가 집에 돌아올 수 있도록.</span></h1>
+      <p class="lead"><span class="lang-en">Post a pet you’ve lost or found, and look through posts from people nearby. Every hour counts, so share posts as widely as you can.</span><span class="lang-ko">잃어버리거나 발견한 반려동물을 올리고, 가까운 지역의 글을 확인해 보세요. 시간이 지날수록 찾기 어려워지니 최대한 널리 공유해 주세요.</span></p>
+    </div>
+    <div class="lo-posts">
+      <a class="pill-btn solid fo-post" href="lost/new" data-lotype="lost"><span class="lang-en">+ I lost a pet</span><span class="lang-ko">+ 실종 신고</span></a>
+      <a class="pill-btn fo-post" href="lost/new" data-lotype="found"><span class="lang-en">+ I found a pet</span><span class="lang-ko">+ 발견 신고</span></a>
+    </div>
+  </div>
+  <div class="lo-guide">
+    <div class="card">
+      <span class="lo-badge lost"><span class="lang-en">If you lost a pet</span><span class="lang-ko">반려동물을 잃어버렸다면</span></span>
+      <ol>
+        <li><span class="lang-en">Search the area right away, calling their name and bringing their favourite treats or toys.</span><span class="lang-ko">바로 주변을 찾아보세요. 이름을 부르고 좋아하는 간식이나 장난감을 챙기세요.</span></li>
+        <li><span class="lang-en">Report it on the <a href="https://www.animal.go.kr" target="_blank" rel="noopener">Animal Protection Management System</a> and call your local district office (or 120 in Seoul).</span><span class="lang-ko"><a href="https://www.animal.go.kr" target="_blank" rel="noopener">국가동물보호정보시스템</a>에 실종 신고를 하고, 관할 시·군·구청(서울은 120)에 연락하세요.</span></li>
+        <li><span class="lang-en">Check nearby shelters every day. Rescued animals are listed on our <a href="pets">Pets</a> page.</span><span class="lang-ko">가까운 보호소를 매일 확인하세요. 구조된 동물은 <a href="pets">반려동물</a> 페이지에서 볼 수 있어요.</span></li>
+        <li><span class="lang-en">Post here and put up flyers with a clear photo, the date and place, and your contact details.</span><span class="lang-ko">이곳에 글을 올리고, 선명한 사진과 날짜·장소·연락처를 담은 전단지를 붙이세요.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="lo-badge found"><span class="lang-en">If you found a pet</span><span class="lang-ko">반려동물을 발견했다면</span></span>
+      <ol>
+        <li><span class="lang-en">Approach slowly and keep them safe, away from roads. Don’t chase a scared animal.</span><span class="lang-ko">천천히 다가가 차도에서 떨어진 안전한 곳에 있게 해 주세요. 겁먹은 동물을 쫓지 마세요.</span></li>
+        <li><span class="lang-en">Look for a name tag, and ask a vet to scan for a microchip for free.</span><span class="lang-ko">이름표가 있는지 보고, 동물병원에서 무료로 내장칩을 확인해 달라고 하세요.</span></li>
+        <li><span class="lang-en">Report it to your district office (or 120 in Seoul) so the owner can find them through official records.</span><span class="lang-ko">보호자가 공식 기록으로 찾을 수 있도록 시·군·구청(서울은 120)에 신고하세요.</span></li>
+        <li><span class="lang-en">Post here with a photo and where you found them. Keep a few details private to check the real owner.</span><span class="lang-ko">사진과 발견 장소를 이곳에 올려 주세요. 진짜 보호자를 확인할 수 있도록 특징 몇 가지는 공개하지 마세요.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="filters" role="group" aria-label="Filter lost and found posts">
+    <select id="lf-type" aria-label="Post type"></select>
+    <select id="lf-species" aria-label="Species"></select>
+    <select id="lf-region" aria-label="Location"></select>
+    <button class="f-reset" id="lf-reset" type="button" hidden>Clear filters</button>
+    <span class="f-count" id="lf-count"></span>
+  </div>
+  <div class="grid g4 pet-grid" id="lostGrid"></div>
+  <div class="center"><button class="pill-btn" id="loMore" type="button" hidden>Show more</button></div>
+</div></section>
+
+<!-- LOST & FOUND POST DETAIL -->
+<section class="page" id="p-llisting"><div class="wrap">
+  <a class="back" href="lost"><svg width="20" height="20"><use href="#i-back"/></svg><span class="lang-en">Back to lost &amp; found</span><span class="lang-ko">실종·보호 게시글로 돌아가기</span></a>
+  <div class="detail fl" id="loDetail"></div>
+</div></section>
+
+<!-- POST A LOST / FOUND PET -->
+<section class="page" id="p-lpost"><div class="wrap fp-wrap">
+  <a class="back" href="lost"><svg width="20" height="20"><use href="#i-back"/></svg><span class="lang-en">Back to lost &amp; found</span><span class="lang-ko">실종·보호 게시글로 돌아가기</span></a>
+  <span class="eyebrow"><span class="lang-en">Lost &amp; Found</span><span class="lang-ko">실종·보호</span></span>
+  <h1 class="h-xl" style="margin-top:22px"><span class="lang-en">Post a lost or found pet</span><span class="lang-ko">실종·발견 신고</span></h1>
+  <p class="lead"><span class="lang-en">Your post goes live straight away. You can mark it as reunited or delete it at any time.</span><span class="lang-ko">글은 바로 게시돼요. 언제든 ‘가족 품으로’ 표시하거나 삭제할 수 있어요.</span></p>
+  <form class="form-card fp-form" id="lpForm" novalidate>
+    <fieldset>
+      <legend><span class="lang-en">1. What happened?</span><span class="lang-ko">1. 어떤 상황인가요?</span></legend>
+      <div class="fp-kinds">
+        <label class="fp-kind"><input type="radio" name="lp-type" value="lost"><span><b><span class="lang-en">I lost my pet</span><span class="lang-ko">반려동물을 잃어버렸어요</span></b><small><span class="lang-en">My pet is missing and I’m looking for them.</span><span class="lang-ko">우리 아이가 실종되어 찾고 있어요.</span></small></span></label>
+        <label class="fp-kind"><input type="radio" name="lp-type" value="found"><span><b><span class="lang-en">I found a pet</span><span class="lang-ko">반려동물을 발견했어요</span></b><small><span class="lang-en">I found or saw a pet that seems lost and I’m looking for the owner.</span><span class="lang-ko">길을 잃은 것 같은 동물을 발견했거나 보았고, 보호자를 찾고 있어요.</span></small></span></label>
+      </div>
+      <div class="fp-grid">
+        <div class="field"><label for="lp-date"><span class="lang-en">Date</span><span class="lang-ko">날짜</span><i>*</i></label><input id="lp-date" type="date"></div>
+        <div class="field"><label for="lp-region"><span class="lang-en">Location</span><span class="lang-ko">지역</span><i>*</i></label><select id="lp-region"></select></div>
+        <div class="field fp-span"><label for="lp-area"><span class="lang-en">Where exactly?</span><span class="lang-ko">정확한 장소</span><i>*</i></label><input id="lp-area" type="text" maxlength="80"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span class="lang-en">2. Photos</span><span class="lang-ko">2. 사진</span></legend>
+      <p class="fp-hint"><span class="lang-en">Add up to 3 clear photos. Photos that show markings or the whole body help most.</span><span class="lang-ko">선명한 사진을 3장까지 올려 주세요. 무늬나 전신이 보이는 사진이 가장 도움이 돼요.</span></p>
+      <div class="fp-photos" id="lpPhotos"></div>
+      <input type="file" id="lpFile" accept="image/*" multiple hidden>
+    </fieldset>
+    <fieldset>
+      <legend><span class="lang-en">3. About the pet</span><span class="lang-ko">3. 반려동물 정보</span></legend>
+      <div class="fp-grid">
+        <div class="field"><label for="lp-name"><span class="lang-en">Name</span><span class="lang-ko">이름</span></label><input id="lp-name" type="text" maxlength="40"></div>
+        <div class="field"><label for="lp-species"><span class="lang-en">Species</span><span class="lang-ko">종</span><i>*</i></label>
+          <select id="lp-species"><option value="" data-ko="선택…">Choose…</option><option value="Dog" data-ko="강아지">Dog</option><option value="Cat" data-ko="고양이">Cat</option><option value="Rabbit" data-ko="토끼">Rabbit</option><option value="Other" data-ko="기타">Other</option></select></div>
+        <div class="field"><label for="lp-breed"><span class="lang-en">Breed</span><span class="lang-ko">품종</span></label><input id="lp-breed" type="text" maxlength="40"></div>
+        <div class="field"><label for="lp-sex"><span class="lang-en">Sex</span><span class="lang-ko">성별</span></label>
+          <select id="lp-sex"><option value="" data-ko="선택…">Choose…</option><option value="Male" data-ko="남아">Male</option><option value="Female" data-ko="여아">Female</option><option value="Unknown" data-ko="모름">Unknown</option></select></div>
+        <div class="field"><label for="lp-color"><span class="lang-en">Colour / markings</span><span class="lang-ko">털색·특징</span></label><input id="lp-color" type="text" maxlength="60"></div>
+        <div class="field"><label for="lp-age"><span class="lang-en">Age</span><span class="lang-ko">나이</span></label>
+          <select id="lp-age"><option value="" data-ko="선택…">Choose…</option><option value="baby" data-ko="아기 (1살 미만)">Baby (under 1)</option><option value="young" data-ko="청년 (1–2살)">Young (1–2)</option><option value="adult" data-ko="성체 (3–7살)">Adult (3–7)</option><option value="senior" data-ko="노령 (8살 이상)">Senior (8+)</option></select></div>
+      </div>
+      <div class="fp-checks" role="group">
+        <label><input type="checkbox" id="lp-collar"><span><span class="lang-en">Wearing a collar or tag</span><span class="lang-ko">목줄·이름표 있음</span></span></label>
+        <label><input type="checkbox" id="lp-chip"><span><span class="lang-en">Microchipped / registered</span><span class="lang-ko">내장칩·동물등록</span></span></label>
+      </div>
+      <div class="field"><label for="lp-story"><span class="lang-en">Details</span><span class="lang-ko">자세한 내용</span><i>*</i></label><textarea id="lp-story" maxlength="2000"></textarea></div>
+    </fieldset>
+    <fieldset>
+      <legend><span class="lang-en">4. How can people contact you?</span><span class="lang-ko">4. 연락 방법</span></legend>
+      <p class="fp-hint"><span class="lang-en">Fill in at least one. Only logged-in Pawgive members can see these.</span><span class="lang-ko">하나 이상 입력해 주세요. 로그인한 포기브 회원만 볼 수 있어요.</span></p>
+      <div class="fp-stack">
+        <div class="field"><label for="lp-email"><span class="lang-en">Email</span><span class="lang-ko">이메일</span></label><input id="lp-email" type="email" maxlength="80"></div>
+        <div class="field"><label for="lp-kakao"><span class="lang-en">KakaoTalk ID</span><span class="lang-ko">카카오톡 ID</span></label><input id="lp-kakao" type="text" maxlength="40"></div>
+        <div class="field"><label for="lp-phone"><span class="lang-en">Phone</span><span class="lang-ko">전화번호</span></label><input id="lp-phone" type="tel" maxlength="20"></div>
+      </div>
+    </fieldset>
+    <label class="fp-agree"><input type="checkbox" id="lp-agree"><span><span class="lang-en">I confirm this information is accurate and I won’t ask for or offer money in exchange for a pet. I agree to the <a href="terms">Terms of Service</a>.</span><span class="lang-ko">입력한 정보가 사실이며, 동물을 대가로 금전을 요구하거나 제안하지 않음을 확인합니다. <a href="terms">이용약관</a>에 동의합니다.</span></span></label>
+    <button class="pill-btn solid wide-btn" id="lpSubmit" type="submit"><span class="lang-en">Post now</span><span class="lang-ko">바로 게시하기</span></button>
+    <p class="form-msg" id="lpMsg" hidden></p>
   </form>
 </div></section>
 
@@ -1761,7 +1897,7 @@ div.prod{cursor:default}
         <p>Connecting loving families with pets in need of a forever home.</p>
       </div>
       <nav class="foot-cols" aria-label="Footer">
-        <div><h4>Find a pet</h4><a href="pets">Pets</a><a href="foster">Foster</a><a href="shelters">Shelters</a><a href="volunteer">Volunteer</a><a href="quiz">Quiz</a></div>
+        <div><h4>Find a pet</h4><a href="pets">Pets</a><a href="foster">Foster</a><a href="lost">Lost &amp; Found</a><a href="shelters">Shelters</a><a href="volunteer">Volunteer</a><a href="quiz">Quiz</a></div>
         <div><h4>Learn</h4><a href="resources">Resources</a><a href="about">About us</a><a href="contact">Contact</a></div>
         <div><h4>Account</h4><a href="signup">Sign up</a><a href="login">Login</a></div>
         <div class="foot-contact"><h4>Get in touch</h4>
@@ -2561,6 +2697,7 @@ const KO = {
   "Go to homepage": "홈으로 가기",
   "© Pawgive. All Rights Reserved.": "© Pawgive. All Rights Reserved.",
   "Foster": "임시보호",
+  "Lost & Found": "실종·보호",
   "Open your home for a while.": "잠시 집을 내어 주세요.",
   "Foster volunteers looking for the next foster home or a forever family, and owners who need someone to care for their pet for a while.": "임시보호 중인 아이의 다음 임보처나 평생 가족을 찾는 봉사자, 그리고 잠시 반려동물을 돌봐 줄 분이 필요한 보호자를 위한 공간이에요.",
   "+ Post a pet": "+ 반려동물 등록",
@@ -3661,6 +3798,7 @@ function shareInfo(b) {
     return { url: /^https?:/.test(u) ? u : (window.PG_BASE ? location.origin + BASE : LIVE_URL) + u, title: name, text: tx(`${name} — a helpful pet guide shared from Pawgive`, `${name} — 포기브에서 공유한 반려동물 자료`) };
   }
   if (h.startsWith('guide-')) return { url, title: name, text: tx(`${name} — a free guide from Pawgive`, `${name} — 포기브 가이드`) };
+  if (h.startsWith('lo-')) return { url, title: name, text: tx(`Help ${name} get home — lost & found post on Pawgive.`, `${name}가 집에 돌아갈 수 있도록 도와주세요 — 포기브 실종·보호 게시글`) };
   if (h.startsWith('pet-') || h.startsWith('fl-')) return { url, title: name, text: tx(`Meet ${name} — looking for a loving home on Pawgive.`, `포기브에서 가족을 기다리는 ${name}을 만나 보세요.`) };
   return { url, title: 'Pawgive', text: tx('Pawgive — find your companion', '포기브 — 나의 반려동물을 찾아보세요') };
 }
@@ -4311,6 +4449,233 @@ $('#fpForm').addEventListener('submit', async e => {
 });
 drawPhotos();
 
+
+/* ===================== LOST & FOUND =====================
+   Cloud Firestore collections:
+     lost/{id}           the post (photos included). Public; goes live straight away.
+     lostContacts/{id}   the poster's contact details. Logged-in visitors only. */
+const LO_TYPE = { lost: ['Lost', '실종'], found: ['Found', '발견'], reunited: ['Reunited', '가족 품으로'] };
+let LOSTS = [], loLoaded = false, loShown = PAGE, loView = null, loToken = 0, lpPhotos = [], lpFor = null, lpType = '';
+const LF = { type: '', species: '', region: '' };
+const loDate = d => { if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return LANG === 'ko' ? `${y}년 ${m}월 ${dd}일` : new Date(y, m - 1, dd).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const loBadge = f => f.status === 'reunited' ? 'reunited' : f.type;
+const loTitle = f => f.name || (f.type === 'found' ? tx(`Found ${T2(FO_SPECIES, f.species).toLowerCase()}`, `발견된 ${T2(FO_SPECIES, f.species)}`) : tx(`Lost ${T2(FO_SPECIES, f.species).toLowerCase()}`, `실종된 ${T2(FO_SPECIES, f.species)}`));
+const LO_SAMPLES = [
+  { id: 'sample-lost', sample: true, type: 'lost', status: 'open', name: 'Mochi', species: 'Dog', breed: 'Maltese', sex: 'Female', color: 'White, pink collar', age: 'adult', collar: true, chip: true, date: '2026-12-27', region: 'Seoul', area: 'Near Mangwon Hangang Park, Mapo-gu', story: 'Mochi slipped her lead during an evening walk. She is shy with strangers, so please don’t chase her — call us and stay nearby if you see her.', thumb: 'images/samples/duri.webp', photos: ['images/samples/duri.webp'], ownerName: 'Sample', createdAt: Date.now() - 864e5, contact: { phone: '010-0000-0000' } },
+  { id: 'sample-found', sample: true, type: 'found', status: 'open', name: '', species: 'Cat', breed: 'Korean shorthair', sex: 'Unknown', color: 'Orange tabby', age: '', collar: false, chip: false, date: '2026-12-29', region: 'Busan', area: 'Outside a convenience store, Haeundae-gu', story: 'A friendly orange cat who seems used to people. I’m keeping them safe indoors for now. Tell me something only the owner would know.', thumb: '', photos: [], ownerName: 'Sample', createdAt: Date.now() - 3 * 36e5, contact: { email: 'sample@example.com' } }
+];
+function loMatches(f, skip) {
+  return (!LF.type || skip === 'type' || f.type === LF.type) && (!LF.species || skip === 'species' || f.species === LF.species) && (!LF.region || skip === 'region' || f.region === LF.region);
+}
+function loSetOptions(key, allLabel, entries) {
+  const sel = $('#lf-' + key);
+  const opts = entries.map(([v, label]) => [v, label, LOSTS.filter(f => loMatches(f, key) && f[key] === v).length]).filter(o => o[2] > 0);
+  sel.innerHTML = `<option value="">${esc(allLabel)}</option>` + opts.map(([v, l, n]) => `<option value="${esc(v)}">${esc(l)} (${n})</option>`).join('');
+  sel.value = opts.some(o => o[0] === LF[key]) ? LF[key] : ''; LF[key] = sel.value;
+  sel.classList.toggle('set', !!sel.value);
+}
+function lostCard(f) {
+  const meta = [T2(FO_SPECIES, f.species), regionLabel(f.region), loDate(f.date)].filter(Boolean).join(' · ');
+  return `<article class="card pet-card fo-card lo-card" tabindex="0" data-lo="${esc(f.id)}">
+    <span class="lo-badge ${loBadge(f)}">${esc(T2(LO_TYPE, loBadge(f)))}</span>
+    <div class="pet-img${f.thumb ? '' : ' ph'}">${foThumb(f, loTitle(f))}</div>
+    <div class="body"><div class="row"><h3>${esc(loTitle(f))}</h3>${f.sample ? `<span class="fo-sample">${tx('Sample', '예시')}</span>` : ''}</div>
+    <p class="fo-meta">${esc(meta)}</p>
+    <p>${esc(f.area ? f.area + ' — ' + f.story : f.story)}</p></div></article>`;
+}
+function renderLostList() {
+  loSetOptions('type', tx('Lost and found', '실종·발견 전체'), [['lost', tx('Lost', '실종')], ['found', tx('Found', '발견')]]);
+  loSetOptions('species', tx('All species', '모든 종'), Object.entries(FO_SPECIES).map(([k, v]) => [k, tx(...v)]));
+  loSetOptions('region', tx('All locations', '모든 지역'), REGIONS.map(([k, ko]) => [k, tx(k, ko)]));
+  $('#lf-reset').hidden = !Object.values(LF).some(Boolean);
+  const list = LOSTS.filter(f => loMatches(f));
+  $('#lf-count').textContent = LANG === 'ko' ? `${list.length}건` : `${list.length} ${list.length === 1 ? 'post' : 'posts'}`;
+  $('#lostGrid').innerHTML = list.length ? list.slice(0, loShown).map(lostCard).join('')
+    : LOSTS.length ? `<p class="empty">${tx('No posts match these filters. Try changing or clearing them.', '조건에 맞는 게시글이 없어요. 필터를 바꿔 보세요.')}</p>`
+    : `<div class="fo-empty">${tx('No lost or found posts right now.', '지금은 실종·발견 게시글이 없어요.')}<br><a class="pill-btn solid" href="lost/new">${tx('+ Post a lost or found pet', '+ 실종·발견 신고하기')}</a></div>`;
+  const more = $('#loMore'); more.hidden = list.length <= loShown;
+  more.textContent = LANG === 'ko' ? `더 보기 (${list.length - loShown}건 더)` : `Show more (${list.length - loShown} more)`;
+}
+async function loadLost(force) {
+  if (!db) { LOSTS = LO_SAMPLES; loLoaded = true; return renderLostList(); }
+  if (loLoaded && !force) return renderLostList();
+  $('#lostGrid').innerHTML = `<p class="empty">${tx('Loading posts…', '게시글을 불러오는 중…')}</p>`;
+  try {
+    const snap = await db.collection('lost').where('status', '==', 'open').get();
+    LOSTS = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+    loLoaded = true; renderLostList();
+  } catch (e) {
+    console.warn('Lost & found:', e);
+    LOSTS = []; renderLostList();
+    $('#lostGrid').innerHTML = `<p class="empty">${tx('Couldn’t load posts. Please refresh the page.', '게시글을 불러오지 못했어요. 페이지를 새로고침해 주세요.')}</p>`;
+  }
+}
+['type', 'species', 'region'].forEach(k => $('#lf-' + k).addEventListener('change', e => { LF[k] = e.target.value; loShown = PAGE; renderLostList(); }));
+$('#lf-reset').addEventListener('click', () => { Object.keys(LF).forEach(k => LF[k] = ''); loShown = PAGE; renderLostList(); });
+$('#loMore').addEventListener('click', () => { loShown += PAGE; renderLostList(); });
+document.addEventListener('click', e => {
+  const c = e.target.closest('.lo-card'); if (c && !e.target.closest('a,button')) go('lo-' + c.dataset.lo);
+  const t = e.target.closest('[data-lotype]'); if (t) lpType = t.dataset.lotype;
+});
+document.addEventListener('keydown', e => { const c = e.target.closest?.('.lo-card'); if (c && e.key === 'Enter') go('lo-' + c.dataset.lo); });
+
+/* ---------- Post detail ---------- */
+async function renderLost(id) {
+  const tok = ++loToken, box = $('#loDetail');
+  box.innerHTML = `<p class="empty">${tx('Loading…', '불러오는 중…')}</p>`;
+  let f = LO_SAMPLES.find(x => x.id === id) || null;
+  if (!f && db) { try { const d = await db.collection('lost').doc(id).get(); if (d.exists) f = { id, ...d.data() }; } catch (e) { f = null; } }
+  if (tok !== loToken) return;
+  if (!f || (!db && !f.sample)) {
+    loView = null;
+    box.innerHTML = `<div class="fo-empty" style="grid-column:1/-1">${tx('This post isn’t available. It may have been deleted.', '이 게시글은 볼 수 없어요. 삭제되었을 수 있어요.')}<br><a class="pill-btn solid" href="lost">${tx('See all lost & found posts', '실종·보호 게시글 모두 보기')}</a></div>`;
+    return;
+  }
+  document.title = `${loTitle(f)} | Pawgive`;
+  loView = { id, f, contact: f.sample ? f.contact : null, contactLoaded: !!f.sample };
+  drawLost();
+  if (f.sample) return;
+  if (auth && auth.currentUser) { try { const c = await db.collection('lostContacts').doc(id).get(); loView.contact = c.exists ? c.data() : null; } catch (e) {} }
+  loView.contactLoaded = true;
+  if (tok === loToken) drawLost();
+}
+function drawLost() {
+  if (!loView) return;
+  const { f, contact, contactLoaded } = loView, photos = (f.photos && f.photos.length ? f.photos : f.thumb ? [f.thumb] : []);
+  const user = auth && auth.currentUser, own = !!(user && f.ownerUid === user.uid), admin = isAdmin();
+  const signedIn = !!user || f.sample, c = contact || {};
+  const chip = (on, en, ko) => `<span class="fl-chip${on ? ' yes' : ''}">${on ? '✓' : '–'} ${esc(tx(en, ko))}</span>`;
+  const rows = [
+    c.email ? `<li>${ico('i-mail')}<a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>` : '',
+    c.kakao ? `<li>${ico('i-send')}<span><span class="lbl">${tx('KakaoTalk ID', '카카오톡 ID')}</span>${esc(c.kakao)}</span></li>` : '',
+    c.phone ? `<li>${ico('i-phone')}<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></li>` : ''].join('');
+  const where = [regionLabel(f.region), f.area].filter(Boolean).join(' · ');
+  $('#loDetail').innerHTML = `
+    <div class="fl-gallery">
+      <div class="fl-main${photos[0] ? '' : ' ph'}">${photos[0] ? `<img id="loMain" src="${esc(photos[0])}" alt="${esc(loTitle(f))}">` : '<svg><use href="#i-img"/></svg>'}</div>
+      ${photos.length > 1 ? `<div class="fl-thumbs">${photos.map((p, i) => `<button type="button" data-loph="${i}" class="${i ? '' : 'on'}" aria-label="${tx('Photo', '사진')} ${i + 1}"><img src="${esc(p)}" alt=""></button>`).join('')}</div>` : ''}
+    </div>
+    <div>
+      ${f.status === 'reunited' ? `<p class="fl-state closed">${tx('Good news — this pet is back with their family.', '다행히 가족의 품으로 돌아갔어요.')}</p>` : ''}
+      <span class="lo-badge ${loBadge(f)}">${esc(T2(LO_TYPE, loBadge(f)))}</span>
+      <div class="head"><h1>${esc(loTitle(f))}</h1><div class="head-acts">${shareBtn('lo-' + loView.id, loTitle(f), true)}</div></div>
+      <div class="facts"><span>${ico('i-cal')}${esc((f.type === 'found' ? tx('Found ', '발견일 ') : tx('Lost ', '실종일 ')) + loDate(f.date))}</span>${where ? `<span>${ico('i-pin')}${esc(where)}</span>` : ''}</div>
+      <dl class="fl-info">
+        <div><dt>${tx('Species', '종')}</dt><dd>${esc(T2(FO_SPECIES, f.species))}</dd></div>
+        <div><dt>${tx('Breed', '품종')}</dt><dd>${esc(f.breed || tx('Unknown', '모름'))}</dd></div>
+        <div><dt>${tx('Sex', '성별')}</dt><dd>${esc(T2(FO_SEX, f.sex) || tx('Unknown', '모름'))}</dd></div>
+        <div><dt>${tx('Age', '나이')}</dt><dd>${esc(T2(FO_AGE, f.age) || tx('Unknown', '모름'))}</dd></div>
+        ${f.color ? `<div><dt>${tx('Colour / markings', '털색·특징')}</dt><dd>${esc(f.color)}</dd></div>` : ''}
+        <div><dt>${tx('ID', '식별')}</dt><dd class="fl-chips">${chip(f.collar, 'Collar or tag', '목줄·이름표')}${chip(f.chip, 'Microchip', '내장칩')}</dd></div>
+      </dl>
+      <h2>${tx('Details', '자세한 내용')}</h2><p class="txt">${esc(f.story)}</p>
+      ${own || admin ? `<div class="lo-owner">
+        ${own ? `<button type="button" class="pill-btn solid" data-loact="${f.status === 'reunited' ? 'open' : 'reunited'}">${f.status === 'reunited' ? tx('Mark as still missing', '다시 찾는 중으로 표시') : tx(f.type === 'found' ? 'Owner found' : 'We’re reunited!', f.type === 'found' ? '보호자를 찾았어요' : '가족 품으로 돌아왔어요')}</button>` : ''}
+        <button type="button" class="pill-btn" data-loact="delete">${tx('Delete', '삭제')}</button></div>` : ''}
+      <div class="fl-contact">
+        <h3>${tx('Contact', '연락하기')} ${esc(f.ownerName || '')}</h3>
+        ${!signedIn ? `<p>${tx('Log in to see how to contact the person who posted this.', '로그인하면 게시자에게 연락하는 방법을 볼 수 있어요.')}</p><a class="pill-btn solid" href="login">${tx('Log in', '로그인')}</a>`
+          : !contactLoaded ? `<p>${tx('Loading…', '불러오는 중…')}</p>`
+          : rows ? `<ul>${rows}</ul>` : `<p>${tx('Contact details aren’t available for this post.', '이 게시글의 연락처를 볼 수 없어요.')}</p>`}
+        <p class="fl-safe">${tx('Pawgive doesn’t verify posts. Before handing over a pet, ask the owner for photos or details only they would know. Never send money to someone who says they have your pet.', '포기브는 게시글을 확인하지 않아요. 동물을 돌려주기 전에 보호자만 알 수 있는 사진이나 특징을 확인하세요. 반려동물을 데리고 있다며 돈을 요구하는 사람에게 절대 송금하지 마세요.')}</p>
+      </div>
+      <p class="fl-posted"><span>${tx('Posted', '게시일')} ${esc(fmtDate(f.createdAt))}</span></p>
+    </div>`;
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-loph]');
+  if (t) { $('#loMain').src = t.querySelector('img').src; document.querySelectorAll('[data-loph]').forEach(b => b.classList.toggle('on', b === t)); return; }
+  const b = e.target.closest('[data-loact]'); if (!b || !loView || !db) return;
+  const act = b.dataset.loact, id = loView.id;
+  try {
+    if (act === 'delete') {
+      if (!confirm(tx('Delete this post permanently?', '이 게시글을 영구 삭제할까요?'))) return;
+      await db.collection('lost').doc(id).delete();
+      try { await db.collection('lostContacts').doc(id).delete(); } catch (err) {}
+      loLoaded = false; return go('lost');
+    }
+    await db.collection('lost').doc(id).update({ status: act, updatedAt: fsNow() });
+    loLoaded = false; renderLost(id);
+  } catch (err) { console.warn('Lost post action:', err); alert(tx('Sorry, that didn’t work. Please try again.', '처리하지 못했어요. 다시 시도해 주세요.')); }
+});
+
+/* ---------- Post form ---------- */
+$('#lp-region').innerHTML = `<option value="" data-ko="선택…">Choose…</option>` + REGIONS.map(([k, ko]) => `<option value="${k}" data-ko="${ko}">${k}</option>`).join('');
+function lpRelabel() {
+  ['#lp-region', '#lp-species', '#lp-sex', '#lp-age'].forEach(id => $(id).querySelectorAll('option').forEach(o => { if (!o.dataset.en) o.dataset.en = o.textContent; o.textContent = tx(o.dataset.en, o.dataset.ko); }));
+  const ph = { '#lp-area': ['e.g. Near Mangwon Station exit 2, Mapo-gu', '예: 마포구 망원역 2번 출구 근처'], '#lp-breed': ['e.g. Maltese, mixed', '예: 말티즈, 믹스'], '#lp-color': ['e.g. White with a brown ear, red collar', '예: 흰색에 한쪽 귀 갈색, 빨간 목줄'], '#lp-name': ['If you know it', '알고 있다면 적어 주세요'],
+    '#lp-story': ['What happened, their personality (shy, friendly…), and anything that helps identify them.', '어떤 상황이었는지, 성격(겁이 많은지, 사람을 좋아하는지 등), 알아볼 수 있는 특징을 적어 주세요.'] };
+  Object.entries(ph).forEach(([id, t]) => $(id).placeholder = tx(...t));
+}
+function drawLpPhotos() {
+  $('#lpPhotos').innerHTML = lpPhotos.map((p, i) => `<div class="fp-photo"><img src="${esc(p)}" alt=""><button type="button" class="x" data-rmlp="${i}" aria-label="${tx('Remove photo', '사진 삭제')}">×</button></div>`).join('')
+    + (lpPhotos.length < 3 ? `<button type="button" class="fp-add" id="lpAdd"><b>+</b>${tx('Add photo', '사진 추가')}</button>` : '');
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#lpAdd')) $('#lpFile').click();
+  const rm = e.target.closest('[data-rmlp]'); if (rm) { lpPhotos.splice(+rm.dataset.rmlp, 1); drawLpPhotos(); }
+});
+$('#lpFile').addEventListener('change', async e => {
+  const files = [...e.target.files].slice(0, 3 - lpPhotos.length); e.target.value = '';
+  for (const file of files) {
+    const url = URL.createObjectURL(file);
+    try { lpPhotos.push(toJpeg(await loadImage(url), 1200, 200000)); }
+    catch (err) { note('#lpMsg', tx('One photo couldn’t be added. Please use a JPG or PNG photo.', '사진 한 장을 추가하지 못했어요. JPG 또는 PNG 사진을 사용해 주세요.')); }
+    finally { URL.revokeObjectURL(url); }
+  }
+  drawLpPhotos();
+});
+function openLostForm() {
+  const want = lpType; lpType = '';
+  if (lpFor) { if (want) { const r = document.querySelector(`input[name=lp-type][value="${want}"]`); if (r) r.checked = true; } return; }
+  lpFor = 'new'; $('#lpForm').reset(); lpPhotos = []; drawLpPhotos(); lpRelabel(); $('#lpMsg').hidden = true;
+  $('#lp-date').value = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+  if (want) { const r = document.querySelector(`input[name=lp-type][value="${want}"]`); if (r) r.checked = true; }
+  const u = auth && auth.currentUser; if (u) $('#lp-email').value = u.email || '';
+}
+$('#lpForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim(), r = document.querySelector('input[name=lp-type]:checked'), type = r ? r.value : '';
+  const email = v('#lp-email'), kakao = v('#lp-kakao'), phone = v('#lp-phone');
+  const miss = !type ? tx('Choose whether you lost or found a pet.', '실종인지 발견인지 선택해 주세요.')
+    : !v('#lp-date') || !v('#lp-region') || !v('#lp-area') ? tx('Fill in the date, location and where exactly.', '날짜, 지역, 정확한 장소를 입력해 주세요.')
+    : !lpPhotos.length ? tx('Add at least one photo.', '사진을 한 장 이상 추가해 주세요.')
+    : !v('#lp-species') ? tx('Choose the species.', '종을 선택해 주세요.')
+    : v('#lp-story').length < 10 ? tx('Add a few more details (at least 10 characters).', '자세한 내용을 조금 더 적어 주세요 (10자 이상).')
+    : !email && !kakao && !phone ? tx('Add at least one way to contact you.', '연락 방법을 하나 이상 입력해 주세요.')
+    : email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? tx('Enter a valid email address.', '올바른 이메일 주소를 입력해 주세요.')
+    : !$('#lp-agree').checked ? tx('Please confirm the box at the bottom of the form.', '양식 아래의 확인란에 체크해 주세요.') : '';
+  if (miss) return note('#lpMsg', miss);
+  if (!auth || !db) return noAuth('#lpMsg');
+  const user = auth.currentUser; if (!user) { afterLogin = currentRoute; return go('login'); }
+  const btn = $('#lpSubmit'); btn.disabled = true; note('#lpMsg', tx('Posting…', '게시하는 중…'), 'info');
+  try {
+    const thumb = toJpeg(await loadImage(lpPhotos[0]), 480, 60000, true);
+    const ref = db.collection('lost').doc();
+    const data = {
+      ownerUid: user.uid, ownerName: (user.displayName || user.email.split('@')[0]).slice(0, 40), type, status: 'open',
+      date: v('#lp-date'), region: v('#lp-region'), area: v('#lp-area').slice(0, 80),
+      name: v('#lp-name').slice(0, 40), species: v('#lp-species'), breed: v('#lp-breed').slice(0, 40), sex: v('#lp-sex'), color: v('#lp-color').slice(0, 60), age: v('#lp-age'),
+      collar: $('#lp-collar').checked, chip: $('#lp-chip').checked, story: v('#lp-story').slice(0, 2000),
+      thumb, photos: lpPhotos, createdAt: fsNow(), updatedAt: fsNow()
+    };
+    const b = db.batch();
+    b.set(ref, data);
+    b.set(db.collection('lostContacts').doc(ref.id), { ownerUid: user.uid, email: email.slice(0, 80), kakao: kakao.slice(0, 40), phone: phone.slice(0, 20) });
+    await b.commit();
+    lpFor = null; loLoaded = false;
+    go('lo-' + ref.id);
+  } catch (err) {
+    console.warn('Lost post:', err);
+    note('#lpMsg', /too-large/.test(err.message) ? tx('A photo is too large. Try a different photo.', '사진이 너무 커요. 다른 사진을 사용해 주세요.') : tx('Sorry, your post couldn’t be sent. Please try again.', '게시글을 올리지 못했어요. 다시 시도해 주세요.'));
+  } finally { btn.disabled = false; }
+});
+drawLpPhotos();
+function lostRelang() {
+  renderLostList(); lpRelabel(); drawLpPhotos();
+  if ((currentRoute || '').startsWith('lo-')) drawLost();
+}
+
 /* ---------- Profile: my listings ---------- */
 let MY = [], myFlash = '';
 async function loadMyListings() {
@@ -4431,13 +4796,21 @@ function setLang(lang) {
   if (typeof auth !== 'undefined' && auth) { auth.languageCode = lang; updateAccountUI(auth.currentUser); }
   renderTeam(); renderResources(); quizRelabel.forEach(f => f());
   renderPets(); renderHomePets(); renderShelters(); renderHomeShelters(); renderVolunteer(); if (auth && auth.currentUser) renderProfile(); if (currentPet && $('#p-pet').classList.contains('active')) renderDetail(currentPet);
-  fosterRelang(); relabelApply();
+  fosterRelang(); lostRelang(); relabelApply();
   if (gView && currentRoute && currentRoute.startsWith('guide-')) renderGuide(gView.slug);
   trTree(document.body);
   document.documentElement.classList.remove('pg-init');
 }
 $('#lang').addEventListener('click', () => setLang(LANG === 'ko' ? 'en' : 'ko'));
 setLang(LANG);
+/* Header dropdown menus: hover on computers, tap/click anywhere */
+function ndClose(d) { d.classList.remove('open'); d.querySelector('.nd-btn').setAttribute('aria-expanded', 'false'); }
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.nd-btn'), cur = btn && btn.parentNode;
+  document.querySelectorAll('#nav .nd').forEach(d => { if (d !== cur) ndClose(d); });
+  if (cur) { const o = !cur.classList.contains('open'); cur.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('#nav .nd').forEach(ndClose); });
 /* Full-screen mobile menu */
 function openMenu() { $('#mobileNav').hidden = false; document.body.classList.add('no-scroll'); $('#menuBtn').setAttribute('aria-expanded', 'true'); $('#menuClose').focus(); }
 function closeMenu() { const m = $('#mobileNav'); if (m.hidden) return; m.hidden = true; document.body.classList.remove('no-scroll'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
@@ -4456,12 +4829,12 @@ function setHdr(){ document.documentElement.style.setProperty('--hdr', document.
 setHdr(); addEventListener('resize', setHdr);
 
 /* Router — clean URLs on the live site (e.g. /pawgive/about); in previews pages switch in place */
-const PAGES = ['home','about','pets','foster','shelters','volunteer','resources','quiz','contact','login','signup','profile','privacy','terms','admin','404'];
+const PAGES = ['home','about','pets','foster','lost','shelters','volunteer','resources','quiz','contact','login','signup','profile','privacy','terms','admin','404'];
 const IS_PREVIEW = location.protocol === 'file:' || /claude|anthropic/i.test(location.hostname) || !window.PG_BASE;
 const BASE = window.PG_BASE || '/';
-const TITLES = { about: ['About', '소개'], pets: ['Pets', '반려동물'], foster: ['Foster', '임시보호'], fpost: ['Post a pet', '반려동물 등록'], shelters: ['Shelters', '보호소'], volunteer: ['Volunteer', '봉사활동'], resources: ['Resources', '자료실'], quiz: ['Quiz', '퀴즈'], contact: ['Contact', '문의'], login: ['Login', '로그인'], signup: ['Sign Up', '회원가입'], profile: ['My profile', '내 프로필'], privacy: ['Privacy Policy', '개인정보처리방침'], terms: ['Terms of Service', '이용약관'], admin: ['Admin', '관리자'], '404': ['Page not found', '페이지를 찾을 수 없어요'] };
+const TITLES = { about: ['About', '소개'], pets: ['Pets', '반려동물'], foster: ['Foster', '임시보호'], fpost: ['Post a pet', '반려동물 등록'], lost: ['Lost & Found', '실종·보호'], lpost: ['Post a lost or found pet', '실종·발견 신고'], shelters: ['Shelters', '보호소'], volunteer: ['Volunteer', '봉사활동'], resources: ['Resources', '자료실'], quiz: ['Quiz', '퀴즈'], contact: ['Contact', '문의'], login: ['Login', '로그인'], signup: ['Sign Up', '회원가입'], profile: ['My profile', '내 프로필'], privacy: ['Privacy Policy', '개인정보처리방침'], terms: ['Terms of Service', '이용약관'], admin: ['Admin', '관리자'], '404': ['Page not found', '페이지를 찾을 수 없어요'] };
 // Route names → paths:  pet-p5 → pets/p5 · foster-new → foster/new · fl-ID → foster/ID · fe-ID → foster/ID/edit
-const pathFor = h => h === 'home' ? '' : h.startsWith('pet-') ? 'pets/' + h.slice(4) : h.startsWith('guide-') ? 'guides/' + h.slice(6) : h === 'foster-new' ? 'foster/new'
+const pathFor = h => h === 'home' ? '' : h.startsWith('pet-') ? 'pets/' + h.slice(4) : h.startsWith('guide-') ? 'guides/' + h.slice(6) : h === 'foster-new' ? 'foster/new' : h === 'lost-new' ? 'lost/new' : h.startsWith('lo-') ? 'lost/' + h.slice(3)
   : h.startsWith('fl-') ? 'foster/' + h.slice(3) : h.startsWith('fe-') ? 'foster/' + h.slice(3) + '/edit' : h;
 const hrefFor = h => pathFor(h) || './';
 function nameFor(path) {
@@ -4472,6 +4845,8 @@ function nameFor(path) {
   if ((m = path.match(/^guides\/([\w-]+)$/))) return 'guide-' + m[1];
   if (path === 'guides') return 'resources';
   if (path === 'foster/new') return 'foster-new';
+  if (path === 'lost/new') return 'lost-new';
+  if ((m = path.match(/^lost\/([\w-]+)$/))) return 'lo-' + m[1];
   if ((m = path.match(/^foster\/([\w-]+)\/edit$/))) return 'fe-' + m[1];
   if ((m = path.match(/^foster\/([\w-]+)$/))) return 'fl-' + m[1];
   return path;
@@ -4496,14 +4871,14 @@ document.addEventListener('click', e => {
   go(nameFor(href));
 });
 let backTo = 'pets', afterLogin = '', fpBackTo = 'foster';
-const NEEDS_LOGIN = h => h === 'profile' || h === 'admin' || h === 'foster-new' || h.startsWith('fe-');
+const NEEDS_LOGIN = h => h === 'profile' || h === 'admin' || h === 'foster-new' || h === 'lost-new' || h.startsWith('fe-');
 // After logging in, send people back to where they were (e.g. the listing they wanted to contact)
 const takeAfterLogin = () => { const a = afterLogin; afterLogin = ''; return a || 'home'; };
 function route(h, push) {
   h = h || 'home';
   const prev = currentRoute;
   let page = h, canon = h;
-  if ((h === 'login' || h === 'signup') && /^(fl-|foster)/.test(prev || '')) afterLogin = prev;
+  if ((h === 'login' || h === 'signup') && /^(fl-|foster|lo-|lost)/.test(prev || '')) afterLogin = prev;
   if (NEEDS_LOGIN(h)) {
     const user = auth && auth.currentUser;
     if (!auth && (h === 'profile' || h === 'admin')) page = canon = 'login';        // preview: no accounts
@@ -4526,6 +4901,8 @@ function route(h, push) {
       }
     }
     else if (h.startsWith('guide-')) { if (!guideBySlug(h.slice(6))) page = '404'; else { page = 'guide'; renderGuide(h.slice(6)); } }
+    else if (h.startsWith('lo-')) { page = 'llisting'; if (prev !== h) renderLost(h.slice(3)); else drawLost(); }
+    else if (h === 'lost-new') { page = 'lpost'; openLostForm(); }
     else if (h.startsWith('fl-')) { page = 'flisting'; if (prev !== h) renderListing(h.slice(3)); else drawListing(); }
     else if (h === 'foster-new' || h.startsWith('fe-')) {
       page = 'fpost'; openPostForm(h.startsWith('fe-') ? h.slice(3) : null);
@@ -4539,14 +4916,16 @@ function route(h, push) {
   if ((page === 'login' || page === 'signup') && auth && auth.currentUser) { page = canon = 'profile'; }
   if (page === 'profile' && auth && auth.currentUser) { renderProfile(); loadMyListings(); }
   if (page === 'foster') loadFosters();
+  if (page === 'lost') loadLost();
   if (page === 'admin' && isAdmin()) loadAdmin();
   if (page !== 'fpost') foFormFor = null;
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'p-' + page));
   if (page === 'resources') rtabIntoView();
-  const navKey = hrefFor(page === 'pet' ? 'pets' : page === 'guide' ? 'resources' : page === 'flisting' || page === 'fpost' ? 'foster' : page);
+  const navKey = hrefFor(page === 'pet' ? 'pets' : page === 'guide' ? 'resources' : page === 'flisting' || page === 'fpost' ? 'foster' : page === 'llisting' || page === 'lpost' ? 'lost' : page);
   document.querySelectorAll('#nav a, .foot-cols a, .mm-links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === navKey));
+  document.querySelectorAll('#nav .nd').forEach(d => { d.classList.toggle('on', !!d.querySelector('a.on')); ndClose(d); });
   // Page title (a foster listing sets its own once it loads)
-  if (page !== 'flisting' && !(page === 'fpost' && h.startsWith('fe-'))) {
+  if (page !== 'flisting' && page !== 'llisting' && !(page === 'fpost' && h.startsWith('fe-'))) {
     const p = page === 'pet' ? PETS.find(x => x.id === h.slice(4)) : null;
     const gd = page === 'guide' ? guideBySlug(h.slice(6)) : null;
     const t = p ? L(p, "name") : gd ? tx(...gd.title) : TITLES[h === 'quiz' ? 'quiz' : page] ? tx(...TITLES[h === 'quiz' ? 'quiz' : page]) : '';
