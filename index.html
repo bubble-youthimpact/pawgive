@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
 <script>
 /* Works on bubble-youthimpact.github.io/pawgive/ now and on a custom domain later */
 (function () {
   var seg = location.pathname.split('/')[1];
   window.PG_BASE = /\.github\.io$/.test(location.hostname) && seg ? '/' + seg + '/' : '/';
-  document.write('<base href="' + window.PG_BASE + '">');
+  if (window.PG_BASE !== '/') document.querySelector('base').setAttribute('href', window.PG_BASE);
   // Hide the page until the language (Korean by default) is applied; always show it after 1.5s just in case
   document.documentElement.classList.add('pg-init');
   setTimeout(function () { document.documentElement.classList.remove('pg-init'); }, 1500);
