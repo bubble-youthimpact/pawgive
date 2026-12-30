@@ -187,6 +187,7 @@ h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:400;font-variat
 .nd-menu{position:absolute;top:100%;left:-18px;min-width:190px;padding:8px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(20,40,20,.12);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;z-index:60}
 .nd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .nd.open .nd-menu{opacity:1;visibility:visible;transform:none}
+.nd.nd-x .nd-menu{opacity:0!important;visibility:hidden!important}.nd.nd-x .nd-chev{transform:none!important}
 @media (hover:hover){.nd:hover .nd-menu{opacity:1;visibility:visible;transform:none}.nd:hover .nd-chev{transform:rotate(180deg)}}
 .nav .nd-menu a{padding:11px 14px;border-radius:10px;text-decoration:none;font-size:16px}
 .nav .nd-menu a:hover{background:var(--surface);opacity:1}
@@ -4875,6 +4876,8 @@ setLang(LANG);
 /* Header dropdown menus: hover on computers, tap/click anywhere */
 function ndClose(d) { d.classList.remove('open'); d.querySelector('.nd-btn').setAttribute('aria-expanded', 'false'); }
 document.addEventListener('click', e => {
+  const pick = e.target.closest('#nav .nd-menu a');
+  if (pick) { const d = pick.closest('.nd'); ndClose(d); d.classList.add('nd-x'); pick.blur(); d.addEventListener('mouseleave', () => d.classList.remove('nd-x'), { once: true }); return; }
   const btn = e.target.closest('.nd-btn'), cur = btn && btn.parentNode;
   document.querySelectorAll('#nav .nd').forEach(d => { if (d !== cur) ndClose(d); });
   if (cur) { const o = !cur.classList.contains('open'); cur.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); }
