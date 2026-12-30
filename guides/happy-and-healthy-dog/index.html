@@ -4029,7 +4029,13 @@ function updateAccountUI(user) {
   document.querySelectorAll('.hello').forEach(el => el.textContent = LANG === 'ko' ? `${name}님` : `Hi, ${name}`);
 }
 let db = null;
-try { if (auth && firebase.firestore) db = firebase.firestore(); } catch (e) { db = null; }
+try {
+  if (auth && firebase.firestore) {
+    db = firebase.firestore();
+    // Plain HTTP requests instead of a streaming connection: works on networks, VPNs and security software that break the stream
+    if (db.settings) db.settings({ experimentalForceLongPolling: true, experimentalAutoDetectLongPolling: false, merge: true });
+  }
+} catch (e) { db = null; }
 // Visit counter: every page load (refreshes too) adds 1.
 // Firebase console → Firestore → stats/visits (all-time total).
 (function countVisit() {
