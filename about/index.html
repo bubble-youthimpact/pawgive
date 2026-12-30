@@ -684,31 +684,31 @@ html[lang=ko] .lang-en,html:not([lang=ko]) .lang-ko{display:none!important}
 
 /* Profile: my listings */
 .my-list{display:flex;flex-direction:column;gap:12px}
-.my-row,.ad-row{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:18px;padding:12px 16px 12px 12px}
-.my-row .th,.ad-row .th{width:72px;height:72px;border-radius:12px;overflow:hidden;background:var(--ph);flex:none;display:grid;place-items:center}
-.my-row .th img,.ad-row .th img{width:100%;height:100%;object-fit:cover;display:block}
-.my-row .th svg,.ad-row .th svg{width:26px;height:26px;color:#b7b2a3}
-.my-row .info,.ad-row .info{flex:1;min-width:0}
-.my-row h3,.ad-row h3{font-family:var(--body);font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.my-row p,.ad-row p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
+.my-row,.adm-row{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:18px;padding:12px 16px 12px 12px}
+.my-row .th,.adm-row .th{width:72px;height:72px;border-radius:12px;overflow:hidden;background:var(--ph);flex:none;display:grid;place-items:center}
+.my-row .th img,.adm-row .th img{width:100%;height:100%;object-fit:cover;display:block}
+.my-row .th svg,.adm-row .th svg{width:26px;height:26px;color:#b7b2a3}
+.my-row .info,.adm-row .info{flex:1;min-width:0}
+.my-row h3,.adm-row h3{font-family:var(--body);font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.my-row p,.adm-row p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
 .my-row .why{color:#A3141B}
-.my-row .acts,.ad-row .acts{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end}
-.my-row .acts .text-btn,.ad-row .acts .text-btn{font-size:14.5px}
+.my-row .acts,.adm-row .acts{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end}
+.my-row .acts .text-btn,.adm-row .acts .text-btn{font-size:14.5px}
 .text-btn.del{color:#C11119}
 .my-empty{padding:26px;text-align:center;background:var(--bg);border-radius:18px;color:var(--ink-2)}
 .profile-panel .sec-head .pill-btn{padding:9px 18px;font-size:15px}
 
 /* Admin */
-.ad-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(24px,3vw,36px) 0 20px}
-.ad-tabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer}
-.ad-tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.ad-list{display:flex;flex-direction:column;gap:12px}
-.ad-row{background:var(--surface)}
-.ad-row .acts .ok{color:#12865A;font-weight:600}
-.ad-reject{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:10px}
-.ad-reject input{flex:1;min-width:200px;border:1.5px solid #dcd8cc;border-radius:999px;padding:9px 14px;font:inherit;font-size:15px}
-.ad-reject .pill-btn{padding:8px 16px;font-size:14.5px}
-.ad-row.report{align-items:flex-start}
+.adm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(24px,3vw,36px) 0 20px}
+.adm-tabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer}
+.adm-tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.adm-list{display:flex;flex-direction:column;gap:12px}
+.adm-row{background:var(--surface)}
+.adm-row .acts .ok{color:#12865A;font-weight:600}
+.adm-reject{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:10px}
+.adm-reject input{flex:1;min-width:200px;border:1.5px solid #dcd8cc;border-radius:999px;padding:9px 14px;font:inherit;font-size:15px}
+.adm-reject .pill-btn{padding:8px 16px;font-size:14.5px}
+.adm-row.report{align-items:flex-start}
 
 @media (max-width:1100px){.fo-how{grid-template-columns:1fr}}
 @media (max-width:860px){
@@ -720,15 +720,15 @@ html[lang=ko] .lang-en,html:not([lang=ko]) .lang-ko{display:none!important}
   .fo-top .fo-post{width:100%;justify-content:center}
   .lo-posts{width:100%;flex-direction:column;align-items:stretch}
   .lo-posts .fo-post{text-align:center}
-  .my-row,.ad-row{flex-wrap:wrap}
-  .my-row .acts,.ad-row .acts{width:100%;justify-content:flex-start;padding-left:88px}
+  .my-row,.adm-row{flex-wrap:wrap}
+  .my-row .acts,.adm-row .acts{width:100%;justify-content:flex-start;padding-left:88px}
   .fl .fl-thumbs button{width:68px;height:68px}
 }
 
-#foMore[hidden],.ad-reject[hidden],.fl-owner[hidden]{display:none!important}
+#foMore[hidden],.adm-reject[hidden],.fl-owner[hidden]{display:none!important}
 .fp-wrap .back,.fl + .back{display:flex;width:max-content}
-.ad-row{flex-wrap:wrap}
-#myMsg,#adMsg{text-align:left;margin:0 0 14px}
+.adm-row{flex-wrap:wrap}
+#myMsg,#admMsg{text-align:left;margin:0 0 14px}
 
 @media (max-width:1200px){header.top .right .hello{display:none!important}}
 
@@ -1063,16 +1063,16 @@ button.apply-link{border:0;background:none;padding:0;font:inherit;cursor:pointer
 div.prod{cursor:default}
 
 /* Admin: messages + shelter applications */
-.ad-msg{display:block}
-.ad-msg summary{list-style:none;cursor:pointer}
-.ad-msg summary::-webkit-details-marker{display:none}
-.ad-msg.done{opacity:.7}
-.ad-fields{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:16px 0 0;font-size:15px}
-.ad-fields dt{color:var(--ink-2);font-weight:600}
-.ad-fields dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.ad-msg .acts{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.adm-msg{display:block}
+.adm-msg summary{list-style:none;cursor:pointer}
+.adm-msg summary::-webkit-details-marker{display:none}
+.adm-msg.done{opacity:.7}
+.adm-fields{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:16px 0 0;font-size:15px}
+.adm-fields dt{color:var(--ink-2);font-weight:600}
+.adm-fields dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.adm-msg .acts{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
 .fo-badge.new{background:var(--orange);color:#fff}
-@media (max-width:560px){.ad-fields{grid-template-columns:1fr}.ad-fields dd{margin-bottom:6px}}
+@media (max-width:560px){.adm-fields{grid-template-columns:1fr}.adm-fields dd{margin-bottom:6px}}
 </style>
 </head>
 <body>
@@ -1475,9 +1475,9 @@ div.prod{cursor:default}
 <section class="page" id="p-admin"><div class="wrap">
   <span class="eyebrow">Admin</span>
   <h1 class="h-xl" style="margin-top:22px">Foster listings</h1>
-  <div class="ad-tabs" id="adTabs" role="tablist"></div>
-  <p class="form-msg" id="adMsg" hidden></p>
-  <div class="ad-list" id="adList"></div>
+  <div class="adm-tabs" id="admTabs" role="tablist"></div>
+  <p class="form-msg" id="admMsg" hidden></p>
+  <div class="adm-list" id="admList"></div>
 </div></section>
 
 <!-- SHELTERS -->
@@ -4405,13 +4405,13 @@ function confirmDelete(id) {
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-foact]'); if (!b) return;
   const act = b.dataset.foact, id = b.dataset.id;
-  if (act === 'reject-open') { const r = b.closest('.ad-row').querySelector('.ad-reject'); r.hidden = !r.hidden; if (!r.hidden) r.querySelector('input').focus(); return; }
-  if (act === 'reject') { b.disabled = true; try { await foAction('reject', id, b.closest('.ad-reject').querySelector('input').value.trim()); } finally { b.disabled = false; } return; }
+  if (act === 'reject-open') { const r = b.closest('.adm-row').querySelector('.adm-reject'); r.hidden = !r.hidden; if (!r.hidden) r.querySelector('input').focus(); return; }
+  if (act === 'reject') { b.disabled = true; try { await foAction('reject', id, b.closest('.adm-reject').querySelector('input').value.trim()); } finally { b.disabled = false; } return; }
   if (act === 'dismiss') { try { await db.collection('reports').doc(id).delete(); loadAdmin(); } catch (err) { console.warn(err); } return; }
   try { await foAction(act, id); }
   catch (err) { console.warn('Listing action:', err); alertMsg(tx('Sorry, that didn’t work. Please try again.', '처리하지 못했어요. 다시 시도해 주세요.')); }
 });
-const alertMsg = text => { const id = currentRoute === 'admin' ? '#adMsg' : currentRoute === 'profile' ? '#myMsg' : null; if (id) note(id, text); };
+const alertMsg = text => { const id = currentRoute === 'admin' ? '#admMsg' : currentRoute === 'profile' ? '#myMsg' : null; if (id) note(id, text); };
 
 /* ---------- Post / edit form ---------- */
 let foPhotos = [], foEditId = null, foFormFor = null;
@@ -4783,14 +4783,14 @@ async function loadAdmin() {
   if (!db) return;
   if (!isAdmin()) {
     const u = auth && auth.currentUser;
-    $('#adTabs').innerHTML = ''; $('#adList').innerHTML = '';
+    $('#admTabs').innerHTML = ''; $('#admList').innerHTML = '';
     if (!u) return;
     const email = (u.email || '').toLowerCase();
-    return note('#adMsg', !ADMINS.includes(email)
+    return note('#admMsg', !ADMINS.includes(email)
       ? tx(`${email} isn’t on the admin list. Log in with an admin account.`, `${email} 계정은 관리자 목록에 없어요. 관리자 계정으로 로그인해 주세요.`)
       : tx(`${email} hasn’t been verified yet. Open the verification email sent to this address and click the link, then log out and back in.`, `${email} 계정의 이메일 인증이 아직 안 됐어요. 이 주소로 온 인증 메일의 링크를 누른 뒤, 로그아웃했다가 다시 로그인해 주세요.`));
   }
-  $('#adList').innerHTML = `<p class="empty">${tx('Loading…', '불러오는 중…')}</p>`;
+  $('#admList').innerHTML = `<p class="empty">${tx('Loading…', '불러오는 중…')}</p>`;
   try {
     const [s, r, q, sa] = await Promise.all([db.collection('fosters').get(), db.collection('reports').get(),
       db.collection('inquiries').get().catch(e => (console.warn('inquiries:', e), { docs: [] })), db.collection('shelterApps').get().catch(e => (console.warn('shelterApps:', e), { docs: [] }))]);
@@ -4798,13 +4798,13 @@ async function loadAdmin() {
     AD_REPORTS = r.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
     const byNew = x => x.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
     AD_MSGS = byNew(q); AD_APPS = byNew(sa);
-    $('#adMsg').hidden = true;
-  } catch (e) { console.warn('Admin:', e); return note('#adMsg', tx('Couldn’t load listings. Check that the Firestore rules have been updated.', '게시글을 불러오지 못했어요. Firestore 규칙이 업데이트되었는지 확인해 주세요.')); }
+    $('#admMsg').hidden = true;
+  } catch (e) { console.warn('Admin:', e); return note('#admMsg', tx('Couldn’t load listings. Check that the Firestore rules have been updated.', '게시글을 불러오지 못했어요. Firestore 규칙이 업데이트되었는지 확인해 주세요.')); }
   renderAdmin();
 }
 function renderAdmin() {
   const tabs = [['pending', tx('To review', '검토 대기')], ['approved', tx('Live', '게시 중')], ['rejected', tx('Not approved', '승인 안 됨')], ['closed', tx('Placed', '완료')], ['reports', tx('Reports', '신고')], ['msgs', tx('Messages', '문의')], ['apps', tx('Shelter applications', '보호소 신청')]];
-  $('#adTabs').innerHTML = tabs.map(([k, l]) => `<button type="button" role="tab" data-adtab="${k}" class="${k === adTab ? 'on' : ''}" aria-selected="${k === adTab}">${esc(l)} (${k === 'reports' ? AD_REPORTS.length : k === 'msgs' ? AD_MSGS.filter(x => x.status !== 'done').length : k === 'apps' ? AD_APPS.filter(x => x.status !== 'done').length : AD.filter(f => f.status === k).length})</button>`).join('');
+  $('#admTabs').innerHTML = tabs.map(([k, l]) => `<button type="button" role="tab" data-adtab="${k}" class="${k === adTab ? 'on' : ''}" aria-selected="${k === adTab}">${esc(l)} (${k === 'reports' ? AD_REPORTS.length : k === 'msgs' ? AD_MSGS.filter(x => x.status !== 'done').length : k === 'apps' ? AD_APPS.filter(x => x.status !== 'done').length : AD.filter(f => f.status === k).length})</button>`).join('');
   if (adTab === 'msgs' || adTab === 'apps') {
     const list = adTab === 'msgs' ? AD_MSGS : AD_APPS, col = adTab === 'msgs' ? 'inquiries' : 'shelterApps';
     const rows = adTab === 'msgs'
@@ -4812,10 +4812,10 @@ function renderAdmin() {
       : m => [[tx('Type', '유형'), m.type], [tx('Region', '지역'), m.region && tx(m.region, (REGIONS.find(r => r[0] === m.region) || [])[1] || m.region)], [tx('Animals in care', '보호 동물 수'), m.animals], [tx('Address', '주소'), m.address],
               [tx('Website / Instagram', '웹사이트 / 인스타그램'), m.web], [tx('Offers', '활동'), m.offers], [tx('Contact person', '담당자'), [m.contactName, m.role].filter(Boolean).join(' · ')],
               [tx('Phone', '전화'), m.phone], [tx('About', '소개'), m.about]];
-    $('#adList').innerHTML = list.length ? list.map(m => `<details class="ad-row ad-msg${m.status === 'done' ? ' done' : ''}">
+    $('#admList').innerHTML = list.length ? list.map(m => `<details class="adm-row adm-msg${m.status === 'done' ? ' done' : ''}">
         <summary class="info"><h3>${esc(adTab === 'msgs' ? m.name : m.shelterName)}${m.status === 'done' ? ` <span class="fo-badge">${tx('Done', '처리 완료')}</span>` : ` <span class="fo-badge new">${tx('New', '새 글')}</span>`}</h3>
           <p>${esc(m.email || '')} · ${esc(fmtDate(m.createdAt))}${m.lang ? ' · ' + esc(String(m.lang).toUpperCase()) : ''}</p></summary>
-        <dl class="ad-fields">${rows(m).filter(([, val]) => val).map(([k, val]) => `<dt>${esc(k)}</dt><dd>${esc(val)}</dd>`).join('')}</dl>
+        <dl class="adm-fields">${rows(m).filter(([, val]) => val).map(([k, val]) => `<dt>${esc(k)}</dt><dd>${esc(val)}</dd>`).join('')}</dl>
         <div class="acts">
           <a class="text-btn" href="mailto:${esc(m.email || '')}">${tx('Reply by email', '이메일로 답장')}</a>
           <button class="text-btn ok" type="button" data-msgact="${m.status === 'done' ? 'new' : 'done'}" data-col="${col}" data-id="${esc(m.id)}">${m.status === 'done' ? tx('Mark as new', '새 글로 표시') : tx('Mark as done', '처리 완료')}</button>
@@ -4825,7 +4825,7 @@ function renderAdmin() {
     return;
   }
   if (adTab === 'reports') {
-    $('#adList').innerHTML = AD_REPORTS.length ? AD_REPORTS.map(r => `<div class="ad-row report"><div class="info">
+    $('#admList').innerHTML = AD_REPORTS.length ? AD_REPORTS.map(r => `<div class="adm-row report"><div class="info">
         <h3><a href="foster/${esc(r.listingId)}" style="text-decoration:underline">${esc(r.listingName || r.listingId)}</a></h3>
         <p>${esc(r.reason)}${r.details ? ' — ' + esc(r.details) : ''}</p><p>${esc(r.reporterEmail || '')} · ${esc(fmtDate(r.createdAt))}</p></div>
         <div class="acts"><button class="text-btn" type="button" data-foact="dismiss" data-id="${esc(r.id)}">${tx('Dismiss', '처리 완료')}</button></div></div>`).join('')
@@ -4833,7 +4833,7 @@ function renderAdmin() {
     return;
   }
   const list = AD.filter(f => f.status === adTab);
-  $('#adList').innerHTML = list.length ? list.map(f => `<div class="ad-row">
+  $('#admList').innerHTML = list.length ? list.map(f => `<div class="adm-row">
       <div class="th">${foThumb(f)}</div>
       <div class="info"><h3>${esc(f.name)} <span class="fo-badge ${esc(f.kind)}">${esc(T2(FO_KIND, f.kind))}</span></h3>
         <p>${esc(f.ownerName || '')} · ${esc(regionLabel(f.region))} · ${esc(fmtDate(f.createdAt))}</p>
@@ -4844,7 +4844,7 @@ function renderAdmin() {
         ${f.status !== 'rejected' ? `<button class="text-btn" type="button" data-foact="reject-open" data-id="${esc(f.id)}">${tx('Reject', '거절')}</button>` : ''}
         <button class="text-btn del" type="button" data-foact="delete" data-id="${esc(f.id)}">${tx('Delete', '삭제')}</button>
       </div>
-      <div class="ad-reject" hidden><input type="text" maxlength="300" placeholder="${tx('Reason the poster will see (optional)', '작성자에게 보여 줄 사유 (선택)')}"><button class="pill-btn solid" type="button" data-foact="reject" data-id="${esc(f.id)}">${tx('Reject listing', '거절하기')}</button></div>
+      <div class="adm-reject" hidden><input type="text" maxlength="300" placeholder="${tx('Reason the poster will see (optional)', '작성자에게 보여 줄 사유 (선택)')}"><button class="pill-btn solid" type="button" data-foact="reject" data-id="${esc(f.id)}">${tx('Reject listing', '거절하기')}</button></div>
     </div>`).join('') : `<div class="my-empty">${tx('Nothing here.', '해당하는 게시글이 없어요.')}</div>`;
 }
 document.addEventListener('click', e => { const t = e.target.closest('[data-adtab]'); if (t) { adTab = t.dataset.adtab; renderAdmin(); } });
@@ -4856,7 +4856,7 @@ document.addEventListener('click', async e => {
     if (act === 'delete') { if (!confirm(tx('Delete this permanently?', '영구 삭제할까요?'))) return; await ref.delete(); }
     else await ref.update({ status: act });
     loadAdmin();
-  } catch (err) { console.warn(err); note('#adMsg', tx('Couldn’t update it. Check that the Firestore rules have been updated.', '업데이트하지 못했어요. Firestore 규칙을 확인해 주세요.')); }
+  } catch (err) { console.warn(err); note('#admMsg', tx('Couldn’t update it. Check that the Firestore rules have been updated.', '업데이트하지 못했어요. Firestore 규칙을 확인해 주세요.')); }
 });
 function fosterRelang() {
   renderFosters(); relabelRegionSelect(); drawPhotos();
